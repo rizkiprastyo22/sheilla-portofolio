@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Sheilla Anjani — Beyond the Test Case · Prototipe &amp; Bahan Presentasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#fcfbff; --card:#ffffff; --lav:#f5f3ff; --lav2:#ede9fe; --lav3:#ddd6fe;
+  --purple:#6d28d9; --purple-dark:#5b21b6; --violet:#8b5cf6;
+  --plum:#2e1065; --plum2:#3b0764; --body:#43335e; --muted:#6f6390;
+  --line:#e9e4f5; --line2:#c4b5fd;
+  --mint:#ecfdf5; --mint-ink:#065f46; --mint-line:#a7f3d0;
+  --amber:#fffbeb; --amber-ink:#92400e; --amber-line:#fde68a;
+  --rose:#fdf2f8; --rose-ink:#9d174d;
+  --shadow:0 18px 40px -18px rgba(109,40,217,.22);
+  --shadow-sm:0 8px 24px -12px rgba(109,40,217,.18);
+  --r:22px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 460px at 92% -4%,rgba(139,92,246,.14),transparent 62%),
+  radial-gradient(720px 420px at -6% 14%,rgba(196,181,253,.20),transparent 60%),
+  var(--canvas);
+  color:var(--body);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.65;
+  -webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;color:var(--plum);line-height:1.12;margin:0}
+p{margin:0}
+a{color:var(--purple)}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+::selection{background:var(--lav3)}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:linear-gradient(150deg,#fcfbff,#f5f3ff 58%,#ede9fe);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .3s ease,visibility .3s ease}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-badge{width:62px;height:62px;border-radius:20px;background:var(--purple);color:#fff;display:grid;place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;box-shadow:0 14px 30px -10px rgba(109,40,217,.55);
+  animation:pulse .8s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.96) rotate(-2deg)}to{transform:scale(1.04) rotate(2deg)}}
+.loader-bar{width:150px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--purple));animation:fill .55s ease forwards}
+@keyframes fill{to{width:100%}}
+.loader-name{font-weight:800;color:var(--plum);letter-spacing:.02em}
+.loader-sub{font-size:13px;color:var(--muted);margin-top:-8px}
+#skip-loader{background:none;border:0;color:var(--purple);font-weight:700;font-size:13px;padding:8px 16px}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:90;background:rgba(252,251,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--max);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--plum);font-weight:800;min-height:40px}
+.brand .mono{width:38px;height:38px;border-radius:13px;background:var(--purple);color:#fff;display:grid;place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-size:15px;flex:none}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;line-height:1.2}
+.mode-switch{display:flex;background:var(--lav2);border-radius:99px;padding:4px;gap:2px;margin-left:auto}
+.mode-switch button{border:0;background:transparent;border-radius:99px;padding:8px 16px;font-weight:800;font-size:13.5px;color:var(--plum);min-height:38px}
+.mode-switch button.active{background:var(--purple);color:#fff;box-shadow:var(--shadow-sm)}
+.lang-switch{display:flex;border:1.5px solid var(--line2);border-radius:99px;padding:3px;gap:2px;background:#fff}
+.lang-switch button{border:0;background:transparent;border-radius:99px;padding:6px 12px;font-weight:800;font-size:12.5px;color:var(--muted);min-height:36px}
+.lang-switch button.active{background:var(--lav2);color:var(--purple-dark)}
+.top-contact{display:flex;gap:8px}
+.icon-btn{width:40px;height:40px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;
+  color:var(--purple);text-decoration:none;flex:none}
+.icon-btn:hover{border-color:var(--line2);background:var(--lav)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn.disabled{opacity:.45;pointer-events:none}
+.subnav{border-top:1px solid var(--line)}
+.subnav-in{max-width:var(--max);margin:0 auto;padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap}
+.subnav a{text-decoration:none;color:var(--body);font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
+.subnav a:hover{background:var(--lav2);color:var(--purple-dark)}
+
+/* ---------- generic ---------- */
+section.block{padding:64px 0 8px;scroll-margin-top:130px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.kicker::before{content:"";width:22px;height:3px;border-radius:99px;background:var(--violet)}
+h2.title{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin:10px 0 10px;letter-spacing:-.01em}
+.lead{max-width:680px;color:var(--muted);font-size:16.5px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-sm)}
+.tag{display:inline-flex;align-items:center;background:var(--lav);border:1px solid var(--line);color:var(--purple-dark);
+  font-size:12.5px;font-weight:700;border-radius:99px;padding:5px 12px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;padding:13px 24px;font-weight:800;font-size:15px;
+  text-decoration:none;border:2px solid transparent;min-height:48px;justify-content:center}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 14px 28px -12px rgba(109,40,217,.55)}
+.btn-primary:hover{background:var(--purple-dark)}
+.btn-ghost{background:#fff;border-color:var(--line2);color:var(--purple-dark)}
+.btn-ghost:hover{background:var(--lav)}
+.btn-soft{background:var(--lav2);color:var(--purple-dark)}
+.note{font-size:13px;color:var(--muted)}
+.draft-note{display:flex;gap:10px;align-items:flex-start;background:var(--amber);border:1.5px dashed var(--amber-line);
+  border-radius:16px;padding:13px 16px;font-size:13.5px;color:var(--amber-ink);margin-top:18px}
+.draft-note b{flex:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .loader-badge,.loader-bar span{animation:none}
+  #loader{transition:none}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:36px;align-items:center}
+.status-pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint);border:1px solid var(--mint-line);
+  color:var(--mint-ink);font-size:13px;font-weight:800;border-radius:99px;padding:7px 14px}
+.status-pill i{width:8px;height:8px;border-radius:50%;background:#10b981;flex:none}
+.hero h1{font-size:clamp(38px,6.2vw,62px);font-weight:800;letter-spacing:-.015em;margin:18px 0 6px}
+.hero h1 .hl{color:var(--purple);position:relative;white-space:nowrap}
+.hero h1 .hl svg{position:absolute;left:0;right:0;bottom:-8px;width:100%;height:10px}
+.theme-line{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(19px,2.8vw,25px);font-weight:700;color:var(--plum2);margin:16px 0 4px}
+.theme-sub{font-size:17px;color:var(--muted);font-style:italic}
+.hero-desc{margin-top:16px;font-size:16.5px;max-width:560px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-contact{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;color:var(--muted);font-weight:600}
+.hero-contact .sep{width:4px;height:4px;border-radius:50%;background:var(--line2)}
+.photo-card{background:linear-gradient(160deg,var(--lav),#fff 70%);border:1.5px solid var(--line);border-radius:28px;
+  padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.photo-card::after{content:"";position:absolute;inset:auto -60px -80px auto;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.22),transparent 68%)}
+.photo-ph{aspect-ratio:4/3.4;border-radius:20px;border:2px dashed var(--line2);
+  background:repeating-linear-gradient(45deg,#fff 0 14px,var(--lav) 14px 28px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;position:relative;z-index:1}
+.photo-ph .big-mono{width:74px;height:74px;border-radius:24px;background:var(--purple);color:#fff;display:grid;place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;box-shadow:0 14px 28px -10px rgba(109,40,217,.55)}
+.photo-ph b{color:var(--plum);font-size:15px}
+.photo-ph span{font-size:12.5px;color:var(--muted);max-width:250px}
+.fact-rows{margin-top:18px;display:grid;gap:0;position:relative;z-index:1}
+.fact{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-top:1px solid var(--line);font-size:14px}
+.fact dt{color:var(--muted);font-weight:600;flex:none}
+.fact dd{margin:0;font-weight:800;color:var(--plum);text-align:right}
+
+/* who's me */
+.who-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;margin-top:28px;align-items:stretch}
+.who-main{font-size:18px;line-height:1.75}
+.who-main strong{color:var(--purple-dark)}
+.chip-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chip-cloud .tag{font-size:13px;padding:8px 14px;background:#fff}
+.values{display:grid;gap:14px}
+.value{background:var(--lav);border:1.5px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.value h3{font-size:17px;margin-bottom:4px}
+.value p{font-size:14.5px;color:var(--muted)}
+
+/* how i work */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.step{position:relative;padding-top:30px}
+.step .num{position:absolute;top:-16px;left:22px;width:40px;height:40px;border-radius:14px;background:var(--purple);color:#fff;
+  display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;box-shadow:var(--shadow-sm)}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{font-size:15px;color:var(--muted)}
+.step .plain{margin-top:14px;background:var(--lav);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--purple-dark);font-weight:600}
+
+/* case studies */
+.filter-bar{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 20px}
+.filter-btn{border:1.5px solid var(--line2);background:#fff;color:var(--plum);border-radius:99px;padding:10px 18px;font-weight:800;font-size:14px}
+.filter-btn.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.case-card{display:flex;flex-direction:column;gap:12px}
+.case-cat{align-self:flex-start;background:var(--lav2);color:var(--purple-dark);font-size:12px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
+.case-card h3{font-size:20px}
+.case-org{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:-6px}
+.case-toggle{display:flex;background:var(--lav);border-radius:99px;padding:4px;gap:2px}
+.case-toggle button{flex:1;border:0;background:transparent;border-radius:99px;padding:9px 10px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.case-toggle button.active{background:#fff;color:var(--purple-dark);box-shadow:var(--shadow-sm)}
+.case-body{background:var(--canvas);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px;flex:1}
+.case-body.impact{background:var(--mint);border-color:var(--mint-line)}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* expertise */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.exp-card{display:flex;gap:18px}
+.exp-ico{width:52px;height:52px;border-radius:17px;background:var(--lav2);color:var(--purple);display:grid;place-items:center;flex:none}
+.exp-ico svg{width:25px;height:25px}
+.exp-card h3{font-size:18.5px;margin-bottom:6px}
+.exp-card p{font-size:15px;color:var(--muted)}
+.exp-card .plain{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--purple-dark)}
+
+/* journey */
+.timeline{margin-top:34px;position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:99px;
+  background:linear-gradient(var(--violet),var(--lav3))}
+.mile{position:relative;padding:0 0 26px}
+.mile::before{content:"";position:absolute;left:-34px;top:4px;width:17px;height:17px;border-radius:50%;
+  background:#fff;border:4px solid var(--purple);margin-left:3px}
+.mile.now::before{background:var(--purple);box-shadow:0 0 0 6px var(--lav2)}
+.mile .when{display:inline-block;background:var(--lav2);color:var(--purple-dark);font-size:12.5px;font-weight:800;
+  border-radius:99px;padding:4px 12px;margin-bottom:7px}
+.mile h3{font-size:19px}
+.mile .org{font-weight:700;color:var(--muted);font-size:14.5px;margin:2px 0 6px}
+.mile p{font-size:15px;color:var(--body);max-width:760px}
+.mile .gpa{background:var(--mint);border:1px solid var(--mint-line);color:var(--mint-ink);font-weight:800;
+  font-size:12.5px;border-radius:99px;padding:3px 11px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.skill-card h3{font-size:17px;margin-bottom:14px}
+.skill-card .tag-row .tag{font-size:13.5px;padding:8px 14px}
+
+/* beyond work */
+.beyond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.beyond-card{background:linear-gradient(165deg,var(--lav),#fff 75%)}
+.beyond-card .when{font-size:12.5px;font-weight:800;color:var(--purple);letter-spacing:.05em;text-transform:uppercase}
+.beyond-card h3{font-size:18px;margin:6px 0 8px}
+.beyond-card p{font-size:14.5px;color:var(--muted)}
+
+/* contact */
+.contact-box{margin-top:28px;background:linear-gradient(140deg,var(--plum2),var(--purple) 78%);border-radius:30px;
+  padding:44px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.contact-box::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.20),transparent 68%)}
+.contact-box h2{color:#fff;font-size:clamp(26px,4vw,36px);max-width:620px;position:relative;z-index:1}
+.contact-box p{color:#e9e4f5;margin-top:12px;max-width:560px;position:relative;z-index:1}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}
+.btn-white{background:#fff;color:var(--purple-dark)}
+.btn-outline-w{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn-outline-w.disabled{opacity:.55;pointer-events:none}
+.contact-meta{margin-top:22px;font-size:13.5px;color:#ddd6fe;position:relative;z-index:1}
+footer{padding:44px 0 90px;text-align:center;color:var(--muted);font-size:13.5px}
+#to-top{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;
+  width:50px;height:50px;border-radius:17px;border:0;background:var(--purple);color:#fff;display:grid;place-items:center;
+  box-shadow:0 16px 30px -12px rgba(109,40,217,.6);opacity:.92;transition:.3s}
+#to-top.show{opacity:1}
+#to-top svg{width:21px;height:21px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:150;background:rgba(46,16,101,.55);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:24px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:28px}
+.modal-box h3{font-size:21px}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.cv-sheet{border:1.5px solid var(--line);border-radius:16px;padding:24px;font-size:13.5px;line-height:1.6;color:#333}
+.cv-sheet h4{margin:16px 0 5px;color:var(--plum);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.cv-sheet ul{margin:3px 0 8px;padding-left:18px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* ============ PRESENTATION MODE ============ */
+#view-present{display:none}
+body.presenting #view-proto{display:none}
+body.presenting #view-present{display:block}
+body.presenting .lang-switch,body.presenting .top-contact{display:none}
+.pres-hero{padding:48px 0 10px}
+.pres-hero h1{font-size:clamp(32px,5.4vw,50px);font-weight:800;max-width:820px}
+.pres-hero h1 .hl{color:var(--purple)}
+.pres-hero .lead{margin-top:14px;font-size:17.5px}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.howto .card{padding:20px 22px}
+.howto .step-no{width:34px;height:34px;border-radius:12px;background:var(--lav2);color:var(--purple-dark);
+  display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque",sans-serif;margin-bottom:12px}
+.howto h3{font-size:16.5px;margin-bottom:5px}
+.howto p{font-size:14px;color:var(--muted)}
+.say{background:var(--lav);border:1.5px solid var(--lav3);border-radius:18px;padding:18px 22px;margin-top:20px;position:relative}
+.say::before{content:"KALIMAT SIAP UCAP";display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--purple);margin-bottom:7px}
+.say p{font-size:16.5px;color:var(--plum);font-weight:600;line-height:1.65}
+.say p+p{margin-top:8px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:28px}
+.ba-card{border-radius:var(--r);padding:24px;border:1.5px solid var(--line)}
+.ba-old{background:#fff;opacity:.92}
+.ba-new{background:linear-gradient(160deg,var(--lav),#fff 72%);border-color:var(--line2);box-shadow:var(--shadow-sm)}
+.ba-card .ba-label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.ba-old .ba-label{color:var(--muted)} .ba-new .ba-label{color:var(--purple)}
+.ba-card h3{font-size:20px;margin-bottom:12px}
+.ba-card ul{margin:0;padding-left:19px;font-size:14.5px;display:grid;gap:7px;color:var(--body)}
+.ba-arrow{display:grid;place-items:center;color:var(--purple)}
+.ba-arrow svg{width:34px;height:34px}
+.map-table{margin-top:26px;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.map-row{display:grid;grid-template-columns:1fr 1.25fr;gap:0;border-top:1px solid var(--line)}
+.map-row:first-child{border-top:0;background:var(--lav)}
+.map-row>div{padding:15px 20px;font-size:14.5px}
+.map-row>div:first-child{border-right:1px solid var(--line);font-weight:700;color:var(--plum)}
+.map-head{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)!important}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.flow .node{background:#fff;border:1.5px solid var(--line2);border-radius:16px;padding:13px 16px;font-weight:800;
+  color:var(--plum);font-size:14.5px;text-align:center;box-shadow:var(--shadow-sm)}
+.flow .node small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px}
+.flow .arr{color:var(--violet);font-weight:800}
+.dec-groups{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.dec-group h3{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.dec-group h3 .dot{width:12px;height:12px;border-radius:4px;background:var(--purple);flex:none}
+.dec{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.dec:first-of-type{border-top:0}
+.dec .code{flex:none;width:38px;height:28px;border-radius:9px;background:var(--lav2);color:var(--purple-dark);
+  display:grid;place-items:center;font-weight:800;font-size:12.5px;margin-top:1px}
+.dec b{color:var(--plum)}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.swatch{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.swatch .chip{height:86px}
+.swatch .meta{padding:14px 17px}
+.swatch b{color:var(--plum);font-size:15px;display:block}
+.swatch code{font-family:ui-monospace,monospace;font-size:14px;font-weight:700;color:var(--purple-dark)}
+.swatch p{font-size:13px;color:var(--muted);margin-top:3px}
+.guard{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.guard .card h3{font-size:17.5px;margin-bottom:9px}
+.guard .card p,.guard .card li{font-size:14.5px;color:var(--muted)}
+.guard ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
+.guard .tagline{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+.need-list{display:grid;gap:14px;margin-top:26px}
+.need{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px}
+.need .prio{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.06em;border-radius:99px;padding:6px 12px;margin-top:2px}
+.prio-block{background:var(--rose);color:var(--rose-ink)}
+.prio-approve{background:var(--amber);color:var(--amber-ink);border:1px solid var(--amber-line)}
+.prio-later{background:var(--lav2);color:var(--purple-dark)}
+.need h3{font-size:16.5px}
+.need p{font-size:14px;color:var(--muted);margin-top:3px}
+.moscow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.mo{border-radius:20px;padding:20px;border:1.5px solid var(--line);background:#fff}
+.mo h3{font-size:15px;letter-spacing:.04em;margin-bottom:12px}
+.mo ul{margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:7px;color:var(--body)}
+.mo.must{border-color:var(--purple);background:var(--lav)}
+.mo.wont{background:#fafafa;color:var(--muted)}
+.mo.wont h3{color:var(--muted)}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.funnel .f{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.funnel .f b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;color:var(--purple-dark)}
+.funnel .f span{font-size:13px;color:var(--muted)}
+.qa{display:grid;gap:12px;margin-top:26px}
+.qa details{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:4px 20px}
+.qa summary{cursor:pointer;font-weight:800;color:var(--plum);padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-size:22px;color:var(--purple);flex:none}
+.qa details[open] summary::after{content:"–"}
+.qa details p{padding:0 0 16px;font-size:14.5px;color:var(--body)}
+.close-box{margin-top:28px;background:linear-gradient(140deg,var(--plum2),var(--purple) 80%);border-radius:28px;padding:40px;color:#fff;box-shadow:var(--shadow)}
+.close-box h2{color:#fff;font-size:clamp(24px,3.6vw,33px)}
+.close-box p{color:#e9e4f5;margin-top:12px;max-width:720px}
+.close-box .say{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+.close-box .say::before{color:#ddd6fe}
+.close-box .say p{color:#fff}
+.reply-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.reply-opts div{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:16px;padding:16px 18px;font-size:14.5px}
+.reply-opts b{display:block;margin-bottom:4px}
+.timeline-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.tstep{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.tstep .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;color:var(--lav3)}
+.tstep h3{font-size:15px;margin:4px 0 6px}
+.tstep p{font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero-grid,.who-grid{grid-template-columns:1fr}
+  .steps,.skill-grid,.beyond-grid,.howto,.guard{grid-template-columns:1fr 1fr}
+  .moscow,.funnel{grid-template-columns:1fr 1fr}
+  .timeline-steps{grid-template-columns:1fr 1fr}
+  .ba{grid-template-columns:1fr}
+  .ba-arrow{transform:rotate(90deg);padding:2px}
+  .dec-groups{grid-template-columns:1fr}
+  .swatches{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  section.block{padding:48px 0 4px;scroll-margin-top:205px}
+  body.presenting section.block{scroll-margin-top:275px}
+  .steps,.skill-grid,.beyond-grid,.howto,.guard,.case-grid,.exp-grid,.reply-opts{grid-template-columns:1fr}
+  .map-row{grid-template-columns:1fr}
+  .map-row>div:first-child{border-right:0;padding-bottom:2px}
+  .map-row>div:last-child{padding-top:2px}
+  .map-row.head-row{display:none}
+  .contact-box,.close-box{padding:28px 22px}
+  .hero{padding-top:34px}
+  .brand small{display:none}
+  .mode-switch{margin-left:0;order:3;width:100%}
+  .mode-switch button{flex:1}
+  .top-contact{display:none}
+  .lang-switch{margin-left:auto}
+  .subnav-in{padding:6px 14px;gap:2px}
+  .subnav a{font-size:12.5px;padding:7px 9px;min-height:34px}
+  .swatches{grid-template-columns:1fr 1fr}
+  .need{flex-direction:column;gap:8px}
+}
+@media print{
+  .topbar,#to-top,#loader,.modal{display:none!important}
+  .reveal{opacity:1;transform:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader-badge">SA</div>
+  <div class="loader-name">Sheilla Anjani</div>
+  <div class="loader-sub">Beyond the Test Case</div>
+  <div class="loader-bar"><span></span></div>
+  <button id="skip-loader" type="button">Skip</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" id="brand-link">
+      <span class="mono">SA</span>
+      <span>Sheilla Anjani<small data-i18n="brandSub">Senior Quality Assurance</small></span>
+    </a>
+    <div class="mode-switch" role="tablist" aria-label="Mode tampilan">
+      <button type="button" id="mode-proto" class="active">Prototipe</button>
+      <button type="button" id="mode-present">Bahan Presentasi</button>
+    </div>
+    <div class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="id">ID</button>
+    </div>
+    <div class="top-contact">
+      <a class="icon-btn" href="mailto:sheilla.anjani@gmail.com" aria-label="Email Sheilla" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7L22 7"/></svg>
+      </a>
+      <a class="icon-btn" id="wa-top" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Sheilla" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+      </a>
+      <span class="icon-btn disabled" aria-label="LinkedIn menunggu tautan resmi client" title="LinkedIn — menunggu tautan resmi">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+      </span>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Navigasi bagian">
+    <div class="subnav-in" id="subnav"></div>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ================= PROTOTYPE ================= -->
+<div id="view-proto">
+  <div class="wrap">
+    <section class="hero reveal visible" id="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="status-pill"><i></i><span data-i18n="hero.status"></span></span>
+          <h1><span data-i18n="hero.hi"></span><br><span class="hl">Sheilla Anjani<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c60-6 180-7 294-3" stroke="#c4b5fd" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
+          <p class="theme-line">Beyond the Test Case</p>
+          <p class="theme-sub">Looking beyond bugs, focusing on better solutions.</p>
+          <p class="hero-desc" data-i18n="hero.desc"></p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#cases"><span data-i18n="hero.ctaCases"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <button class="btn btn-ghost" type="button" id="open-cv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+              <span data-i18n="hero.ctaCv"></span></button>
+          </div>
+          <div class="hero-contact">
+            <span data-i18n="hero.location"></span><span class="sep"></span>
+            <a href="mailto:sheilla.anjani@gmail.com" style="font-weight:800">sheilla.anjani@gmail.com</a><span class="sep"></span>
+            <a href="#" id="wa-hero" target="_blank" rel="noopener" style="font-weight:800">WhatsApp</a>
+          </div>
+        </div>
+        <aside class="photo-card" aria-label="Profile summary">
+          <div class="photo-ph">
+            <div class="big-mono">SA</div>
+            <b data-i18n="photo.title"></b>
+            <span data-i18n="photo.sub"></span>
+          </div>
+          <dl class="fact-rows" id="fact-rows"></dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block reveal" id="whosme">
+      <span class="kicker" data-i18n="who.kicker"></span>
+      <h2 class="title" data-i18n="who.title"></h2>
+      <div class="who-grid">
+        <div class="card">
+          <p class="who-main" id="who-main"></p>
+          <div class="chip-cloud" id="who-chips"></div>
+        </div>
+        <div class="values" id="who-values"></div>
+      </div>
+    </section>
+
+    <section class="block reveal" id="how">
+      <span class="kicker" data-i18n="how.kicker"></span>
+      <h2 class="title" data-i18n="how.title"></h2>
+      <p class="lead" data-i18n="how.lead"></p>
+      <div class="steps" id="how-steps" style="margin-top:44px"></div>
+    </section>
+
+    <section class="block reveal" id="cases">
+      <span class="kicker" data-i18n="cases.kicker"></span>
+      <h2 class="title" data-i18n="cases.title"></h2>
+      <p class="lead" data-i18n="cases.lead"></p>
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter case studies"></div>
+      <div class="case-grid" id="case-grid"></div>
+      <div class="draft-note"><b>⚠</b><span data-i18n="cases.note"></span></div>
+    </section>
+
+    <section class="block reveal" id="expertise">
+      <span class="kicker" data-i18n="exp.kicker"></span>
+      <h2 class="title" data-i18n="exp.title"></h2>
+      <p class="lead" data-i18n="exp.lead"></p>
+      <div class="exp-grid" id="exp-grid"></div>
+    </section>
+
+    <section class="block reveal" id="journey">
+      <span class="kicker" data-i18n="journey.kicker"></span>
+      <h2 class="title" data-i18n="journey.title"></h2>
+      <p class="lead" data-i18n="journey.lead"></p>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="block reveal" id="skills">
+      <span class="kicker" data-i18n="skills.kicker"></span>
+      <h2 class="title" data-i18n="skills.title"></h2>
+      <p class="lead" data-i18n="skills.lead"></p>
+      <div class="skill-grid" id="skill-grid"></div>
+      <div class="draft-note"><b>⚠</b><span data-i18n="skills.note"></span></div>
+    </section>
+
+    <section class="block reveal" id="beyond">
+      <span class="kicker" data-i18n="beyond.kicker"></span>
+      <h2 class="title" data-i18n="beyond.title"></h2>
+      <p class="lead" data-i18n="beyond.lead"></p>
+      <div class="beyond-grid" id="beyond-grid"></div>
+    </section>
+
+    <section class="block reveal" id="contact">
+      <div class="contact-box">
+        <h2 data-i18n="contact.title"></h2>
+        <p data-i18n="contact.lead"></p>
+        <div class="contact-actions">
+          <a class="btn btn-white" href="mailto:sheilla.anjani@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7L22 7"/></svg>
+            <span data-i18n="contact.email"></span></a>
+          <a class="btn btn-outline-w" href="#" id="wa-contact" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+            WhatsApp</a>
+          <span class="btn btn-outline-w disabled" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+            <span data-i18n="contact.linkedin"></span></span>
+          <button class="btn btn-outline-w" type="button" id="open-cv-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            <span data-i18n="hero.ctaCv"></span></button>
+        </div>
+        <p class="contact-meta" data-i18n="contact.meta"></p>
+      </div>
+    </section>
+    <footer><span data-i18n="footer"></span></footer>
+  </div>
+</div>
+
+<!-- ================= PRESENTATION ================= -->
+<div id="view-present">
+  <div class="wrap">
+    <section class="pres-hero reveal visible" id="p-open">
+      <span class="kicker">Bahan Presentasi ke Client</span>
+      <h1 style="margin-top:12px">Dari CV online menjadi <span class="hl">personal branding</span> Sheilla Anjani</h1>
+      <p class="lead">Halaman ini panduan Anda saat presentasi: urutan bicara, visual yang ditunjukkan, kalimat siap ucap, dan daftar persetujuan yang perlu diminta. Prototipe hasil rombak ada di tab <b>Prototipe</b> di atas — buka tab itu saat demo, kembali ke sini saat menjelaskan keputusan.</p>
+      <div class="howto">
+        <div class="card"><div class="step-no">1</div><h3>Buka dengan perubahan besar</h3><p>Tunjukkan perbandingan sebelum–sesudah, lalu demo prototipe dari Hero sampai Kontak.</p></div>
+        <div class="card"><div class="step-no">2</div><h3>Jelaskan keputusan, bukan fitur</h3><p>Setiap revisi client sudah diterjemahkan jadi keputusan D1–D16. Minta persetujuan per kelompok, bukan per detail kecil.</p></div>
+        <div class="card"><div class="step-no">3</div><h3>Tutup dengan yang dibutuhkan</h3><p>Foto, LinkedIn, konfirmasi studi kasus, swatch warna, dan baseline. Tanpa itu rilis final belum bisa dinyatakan selesai.</p></div>
+      </div>
+      <div class="say">
+        <p>“Terima kasih atas semua masukannya kemarin. Dari masukan itu, kami membaca satu perubahan besar: yang Anda butuhkan bukan CV yang dipindahkan ke website, melainkan halaman personal branding — tempat orang mengenal siapa Anda, bagaimana Anda bekerja, dan bukti kualitas kerja Anda, lalu mudah menghubungi Anda atau mengunduh CV formalnya.”</p>
+        <p>“Hari ini saya tunjukkan hasil rombaknya, keputusan di baliknya, dan hal-hal yang masih butuh persetujuan serta kiriman dari Anda sebelum rilis.”</p>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-change">
+      <span class="kicker">1 · Perubahan Besar</span>
+      <h2 class="title">Bukan lagi CV online</h2>
+      <p class="lead">Ini pesan terpenting presentasi. Kalau client memahami ini, keputusan berikutnya terasa masuk akal.</p>
+      <div class="ba">
+        <div class="ba-card ba-old">
+          <div class="ba-label">Prototipe lama</div>
+          <h3>Daftar riwayat kerja</h3>
+          <ul>
+            <li>Dibaca seperti CV yang dipindah ke web</li>
+            <li>Pengalaman dan pendidikan mendominasi</li>
+            <li>Kontak baru ketemu di paling bawah</li>
+            <li>Belum ada tema personal yang melekat</li>
+            <li>Perekrut harus menggali sendiri keahlian utama</li>
+          </ul>
+        </div>
+        <div class="ba-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+        <div class="ba-card ba-new">
+          <div class="ba-label">Hasil rombak</div>
+          <h3>Cerita profesional Sheilla</h3>
+          <ul>
+            <li>Tema melekat: <b>Beyond the Test Case</b></li>
+            <li>10 detik pertama: role QA dan keahlian utama terbaca</li>
+            <li>Alur mengenal → cara kerja → bukti → journey → kontak</li>
+            <li>Kontak ringkas di atas, kontak lengkap di bawah</li>
+            <li>CV ATS 1 halaman tetap ada sebagai dokumen formal pendamping</li>
+          </ul>
+        </div>
+      </div>
+      <div class="say"><p>“CV formal Anda tidak hilang. Ia tetap ada sebagai dokumen ATS satu halaman tanpa foto untuk dilampirkan ke lamaran. Website ini tugasnya berbeda: membuat orang yang membuka link Anda langsung paham siapa Anda dan kenapa Anda layak diajak bicara.”</p></div>
+    </section>
+
+    <section class="block reveal" id="p-map">
+      <span class="kicker">2 · Revisi Client → Tindakan</span>
+      <h2 class="title">Semua masukan Anda sudah kami tindaklanjuti</h2>
+      <p class="lead">Tunjukkan tabel ini bila client bertanya “masukan saya yang itu bagaimana?” — setiap baris bisa didemokan langsung di tab Prototipe.</p>
+      <div class="map-table">
+        <div class="map-row head-row"><div class="map-head">Yang Anda minta</div><div class="map-head">Yang kami ubah</div></div>
+        <div class="map-row"><div>Pengunjungnya semua orang, bukan hanya tim rekrutmen</div><div>Narasi dibuat personal dan mudah dipahami non-QA, tetapi tombol aksinya tetap jelas untuk perekrut: studi kasus, unduh CV, WhatsApp, email.</div></div>
+        <div class="map-row"><div>Role dan keahlian utama langsung terbaca</div><div>Hero menampilkan nama, Senior Quality Assurance, tema, dan ringkasan pengalaman dalam satu layar pertama.</div></div>
+        <div class="map-row"><div>Summary “who’s me” dan milestone pendidikan sampai karier</div><div>Ada section Who’s Me, dan milestone lengkap tampil sebagai Journey dari SMAN 1 Surakarta sampai pekerjaan sekarang.</div></div>
+        <div class="map-row"><div>Kontak dipindah ke atas, back to top tetap ada</div><div>Kontak ringkas di header dan hero, section kontak lengkap tetap di bawah setelah bukti dibaca, tombol kembali ke atas melayang.</div></div>
+        <div class="map-row"><div>Profesional tetapi cheerful, santai, ramah, warna soft, light mode</div><div>Light mode penuh, purple sebagai aksen, plum untuk teks, lavender untuk permukaan kartu, kanvas off-white. Swatch hex ditunjukkan untuk persetujuan Anda.</div></div>
+        <div class="map-row"><div>Studi kasus 4–6, aman NDA, ada filter, maks 3 tools</div><div>4 studi kasus dari data yang ada, filter Manual &amp; Functional / API &amp; Database / Web &amp; UI, tab Yang Diuji ↔ Hasil &amp; Dampak, maksimal 3 tools per kartu.</div></div>
+        <div class="map-row"><div>Pembagian testing dijelaskan lebih rinci</div><div>Section Expertise menjelaskan empat area testing dengan bahasa awam, hanya dari skill yang benar-benar ada di data Anda.</div></div>
+        <div class="map-row"><div>Hanya skill yang benar-benar dikuasai</div><div>Tidak ada automation, Playwright, atau Vitest yang ditambahkan. Setiap skill akan diaudit statusnya bersama Anda sebelum rilis.</div></div>
+        <div class="map-row"><div>Tidak ada angka dampak tanpa bukti</div><div>Dampak ditulis kualitatif. Angka yang tampil hanya yang sudah ada di data: 4 tahun pengalaman dan GPA 3.57.</div></div>
+        <div class="map-row"><div>CV ATS EN/ID satu halaman tanpa foto</div><div>Tombol Download CV membuka pratinjau CV ATS dan bisa diunduh, bahasa mengikuti toggle EN/ID.</div></div>
+        <div class="map-row"><div>Ingin tahu jumlah kunjungan</div><div>Analytics dasar tanpa CMS: kunjungan, unduhan CV, klik WhatsApp dan LinkedIn. CMS tidak dibutuhkan untuk menghitung kunjungan.</div></div>
+        <div class="map-row"><div>Ingin menambah konten lain</div><div>Rilis pertama memuat Beyond Work ringan dari mentoring, tutor, dan aktivitas akademik yang sudah terbukti. Konten berkala seperti blog masuk tahap berikutnya lewat change request.</div></div>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-story">
+      <span class="kicker">3 · Urutan Cerita</span>
+      <h2 class="title">Sembilan section, satu alur</h2>
+      <p class="lead">Demo prototipe mengikuti urutan ini. Jelaskan alasan urutannya, bukan sekadar membacakan isinya.</p>
+      <div class="flow">
+        <div class="node">Hero<small>siapa + tema + kontak</small></div><span class="arr">→</span>
+        <div class="node">Who’s Me<small>mengenal Sheilla</small></div><span class="arr">→</span>
+        <div class="node">How I Work<small>prinsip kerja</small></div><span class="arr">→</span>
+        <div class="node">Studi Kasus<small>bukti kerja</small></div><span class="arr">→</span>
+        <div class="node">Expertise<small>area testing</small></div><span class="arr">→</span>
+        <div class="node">Journey<small>pendidikan → karier</small></div><span class="arr">→</span>
+        <div class="node">Skills<small>tools terkurasi</small></div><span class="arr">→</span>
+        <div class="node">Beyond Work<small>sisi mentoring</small></div><span class="arr">→</span>
+        <div class="node">Kontak<small>aksi perekrut</small></div>
+      </div>
+      <div class="say">
+        <p>“Urutannya sengaja seperti berkenalan dengan orang: kenal dulu, paham cara kerjanya, lihat buktinya, baru baca perjalanan dan detail pendukungnya. Milestone pendidikan sampai karier tetap tampil lengkap sebagai Journey, hanya tidak memotong cerita di awal.”</p>
+        <p>“Semua pengalaman Anda tetap ada, tetapi dikurasi. Personal branding yang kuat bukan yang paling panjang, melainkan yang paling mudah diingat.”</p>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-decisions">
+      <span class="kicker">4 · Baseline Keputusan</span>
+      <h2 class="title">16 keputusan yang kami usulkan untuk disetujui</h2>
+      <p class="lead">Sampaikan per kelompok. Bila client keberatan pada satu poin, catat nomornya — daftar konfirmasi bernomor A1–F23 di dokumen baseline dipakai untuk balasan tertulisnya.</p>
+      <div class="dec-groups">
+        <div class="card dec-group">
+          <h3><span class="dot"></span>Arah &amp; audiens</h3>
+          <div class="dec"><span class="code">D1</span><span><b>Identitas profesional mandiri</b> yang tetap mengarah ke peluang kerja, bukan sekadar pelengkap CV dan belum platform konten.</span></div>
+          <div class="dec"><span class="code">D2</span><span><b>Perekrut audiens konversi</b>, relasi profesional dan pengunjung umum audiens narasi.</span></div>
+          <div class="dec"><span class="code">D3</span><span><b>Tema: Beyond the Test Case</b> — Looking beyond bugs, focusing on better solutions.</span></div>
+        </div>
+        <div class="card dec-group">
+          <h3><span class="dot"></span>Struktur &amp; isi</h3>
+          <div class="dec"><span class="code">D4</span><span><b>Struktur disusun ulang</b> jadi cerita personal branding, prototipe lama jadi fondasi konten dan visual.</span></div>
+          <div class="dec"><span class="code">D5</span><span><b>Kontak ringkas di header/hero</b> plus kontak lengkap di bawah dan back to top.</span></div>
+          <div class="dec"><span class="code">D6</span><span><b>Urutan 9 section</b> dari Hero sampai Kontak seperti alur di atas.</span></div>
+          <div class="dec"><span class="code">D7</span><span><b>Beyond Work ringan</b> dari mentoring, tutor, aktivitas akademik, dan sisi personal yang aman.</span></div>
+        </div>
+        <div class="card dec-group">
+          <h3><span class="dot"></span>Bukti &amp; keamanan klaim</h3>
+          <div class="dec"><span class="code">D8</span><span><b>Setiap studi kasus wajib konfirmasi Anda</b>: ruang lingkup, peran, tools, hasil, dampak, angka, nama perusahaan, batas NDA.</span></div>
+          <div class="dec"><span class="code">D9</span><span><b>Dampak kualitatif utama</b>, angka hanya dengan bukti dan konteks jelas, GPA tetap tampil.</span></div>
+          <div class="dec"><span class="code">D10</span><span><b>Audit tiap skill</b>: dipakai di pekerjaan, pernah dipakai, sedang dipelajari, atau tidak dicantumkan.</span></div>
+        </div>
+        <div class="card dec-group">
+          <h3><span class="dot"></span>Visual, aset &amp; rilis</h3>
+          <div class="dec"><span class="code">D11</span><span><b>Purple #6D28D9 aksen</b>, plum teks, lavender permukaan, off-white kanvas, swatch hex disetujui dulu.</span></div>
+          <div class="dec"><span class="code">D12</span><span><b>Rilis final menunggu</b> foto formal-casual dan LinkedIn resmi dari Anda.</span></div>
+          <div class="dec"><span class="code">D13</span><span><b>Analytics dasar tanpa CMS</b> untuk kunjungan, unduhan CV, klik WhatsApp dan LinkedIn.</span></div>
+          <div class="dec"><span class="code">D14</span><span><b>Domain pribadi milik Anda</b>, hosting gratis HTTPS, akun atas nama Anda.</span></div>
+          <div class="dec"><span class="code">D15</span><span><b>Baseline kontak perekrut dicatat</b> sebelum rilis, target 3 bulan disepakati, atribusi dari analytics dan template WhatsApp.</span></div>
+          <div class="dec"><span class="code">D16</span><span><b>MoSCoW rilis pertama dikunci</b>, konten tambahan setelah itu masuk change request.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-color">
+      <span class="kicker">5 · Warna &amp; Personal Theme</span>
+      <h2 class="title">Swatch hex untuk persetujuan client</h2>
+      <p class="lead">Client meminta melihat hex code sebelum warna dikunci. Tunjukkan palet ini, lalu tanyakan apakah purple ini sudah terasa “Sheilla” atau perlu digeser.</p>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:#6d28d9"></div><div class="meta"><b>Purple — aksen utama</b><code>#6D28D9</code><p>Tombol aksi, highlight, dan elemen yang harus diingat.</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#2e1065"></div><div class="meta"><b>Plum — teks utama</b><code>#2E1065</code><p>Judul dan teks penting, tegas tetapi tetap hangat.</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#8b5cf6"></div><div class="meta"><b>Violet — aksen pendukung</b><code>#8B5CF6</code><p>Garis, ikon, dan detail cheerful secukupnya.</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#ede9fe"></div><div class="meta"><b>Lavender — permukaan</b><code>#EDE9FE</code><p>Latar kartu dan label, memberi kesan soft.</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#f5f3ff;border-bottom:1px solid var(--line)"></div><div class="meta"><b>Lavender muda</b><code>#F5F3FF</code><p>Permukaan section dan area penekanan ringan.</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#fcfbff;border-bottom:1px solid var(--line)"></div><div class="meta"><b>Off-white — kanvas</b><code>#FCFBFF</code><p>Latar halaman light mode, bersih dan ramah.</p></div></div>
+      </div>
+      <div class="say"><p>“Purple-nya kami pertahankan sebagai aksen supaya tetap profesional dan mudah diingat, tetapi porsinya dikurangi dan dipasangkan lavender serta off-white supaya terasa soft dan cheerful, tidak berat. Silakan dilihat hex-nya — bila ada warna yang ingin digeser, sekarang saat paling tepat sebelum desain final dikunci.”</p></div>
+    </section>
+
+    <section class="block reveal" id="p-guard">
+      <span class="kicker">6 · Yang Sengaja Tidak Kami Klaim</span>
+      <h2 class="title">Keamanan klaim itu bagian dari branding</h2>
+      <p class="lead">Bagian ini membangun kepercayaan: website yang jujur melindungi client saat interview dan melindungi pekerjaan saat ini dari risiko NDA.</p>
+      <div class="guard">
+        <div class="card">
+          <span class="tagline">Studi kasus · D8</span>
+          <h3 style="margin-top:8px">Konfirmasi sebelum tampil</h3>
+          <p>Empat studi kasus saat ini memakai data yang sudah ada. Sebelum rilis, Anda mengonfirmasi tiap kartu:</p>
+          <ul><li>Ruang lingkup dan peran Anda</li><li>Tools yang benar-benar dipakai</li><li>Hasil dan dampak yang boleh dibuka</li><li>Nama perusahaan dan batas NDA</li></ul>
+        </div>
+        <div class="card">
+          <span class="tagline">Angka · D9</span>
+          <h3 style="margin-top:8px">Tanpa angka karangan</h3>
+          <p>Jumlah bug tidak otomatis berarti kualitas QA lebih baik, jadi angka semacam itu tidak kami tampilkan tanpa periode, cakupan, dan peran yang jelas.</p>
+          <ul><li>Dampak ditulis kualitatif</li><li>Angka hanya dengan bukti</li><li>GPA 3.57 tetap tampil sesuai permintaan</li></ul>
+        </div>
+        <div class="card">
+          <span class="tagline">Skill · D10</span>
+          <h3 style="margin-top:8px">Hanya yang dikuasai</h3>
+          <p>Tools yang belum terkonfirmasi tidak ditambahkan, supaya tidak menjadi pertanyaan interview yang sulit dijawab.</p>
+          <ul><li>Manual testing, Postman, PL/SQL, PostgreSQL</li><li>Flowchart dan dokumentasi hasil uji</li><li>Status tiap skill diaudit bersama Anda</li></ul>
+        </div>
+      </div>
+      <div class="say"><p>“Kami sengaja tidak menambahkan automation atau angka dampak yang belum ada buktinya. Website ini akan dibaca perekrut dan bisa ditanyakan saat interview, jadi semua yang tampil harus bisa Anda pertahankan dengan tenang.”</p></div>
+    </section>
+
+    <section class="block reveal" id="p-needs">
+      <span class="kicker">7 · Yang Dibutuhkan dari Client</span>
+      <h2 class="title">Daftar kiriman dan persetujuan</h2>
+      <p class="lead">Sampaikan sebagai daftar belanja yang jelas, urut dari yang menghalangi rilis. Prototipe tetap bisa direvisi sambil menunggu kiriman ini.</p>
+      <div class="need-list">
+        <div class="need"><span class="prio prio-block">Menghalangi rilis</span><div><h3>Foto formal-casual final</h3><p>Elemen personal utama di Hero. Saat ini tempatnya placeholder berlabel menunggu aset, bukan foto orang lain.</p></div></div>
+        <div class="need"><span class="prio prio-block">Menghalangi rilis</span><div><h3>Tautan LinkedIn resmi</h3><p>Tombol LinkedIn saat ini nonaktif sebagai placeholder sampai URL resmi diterima.</p></div></div>
+        <div class="need"><span class="prio prio-block">Menghalangi rilis</span><div><h3>Konfirmasi 4 studi kasus</h3><p>Ruang lingkup, peran, tools, hasil, dampak, angka yang boleh dibuka, nama perusahaan, dan batas NDA per kartu.</p></div></div>
+        <div class="need"><span class="prio prio-approve">Persetujuan</span><div><h3>Swatch warna hex</h3><p>Setujui palet purple, plum, lavender, dan off-white di atas, atau sampaikan warna yang ingin digeser.</p></div></div>
+        <div class="need"><span class="prio prio-approve">Persetujuan</span><div><h3>Audit status skill</h3><p>Tandai tiap skill: dipakai di pekerjaan, pernah dipakai, sedang dipelajari, atau tidak dicantumkan.</p></div></div>
+        <div class="need"><span class="prio prio-approve">Persetujuan</span><div><h3>Baseline keputusan D1–D16</h3><p>Balas per nomor pada daftar konfirmasi A1–F23, atau cukup tulis “OK, baseline disetujui” bila semuanya sesuai.</p></div></div>
+        <div class="need"><span class="prio prio-later">Menjelang rilis</span><div><h3>Domain pribadi dan akun hosting</h3><p>Domain atas nama Anda, hosting gratis dengan HTTPS, akun analytics juga atas nama Anda agar aset tidak terkunci di developer.</p></div></div>
+        <div class="need"><span class="prio prio-later">Menjelang rilis</span><div><h3>Baseline kontak perekrut</h3><p>Catat berapa perekrut menghubungi Anda saat ini, supaya kenaikan setelah rilis bisa dibuktikan, bukan sekadar dirasakan.</p></div></div>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-measure">
+      <span class="kicker">8 · Analytics &amp; Ukuran Keberhasilan</span>
+      <h2 class="title">Terukur tanpa CMS, tanpa data pribadi</h2>
+      <p class="lead">Luruskan dua hal yang sering tertukar: CMS untuk mengubah isi, analytics untuk menghitung kunjungan dan klik. Rilis pertama hanya butuh yang kedua.</p>
+      <div class="funnel">
+        <div class="f"><b>Kunjungan</b><span>berapa orang membuka situs</span></div>
+        <div class="f"><b>Unduh CV</b><span>berapa yang mengambil CV ATS</span></div>
+        <div class="f"><b>Klik WhatsApp</b><span>berapa yang mulai menghubungi</span></div>
+        <div class="f"><b>Klik LinkedIn</b><span>berapa yang memeriksa profil</span></div>
+      </div>
+      <div class="say">
+        <p>“Anda bisa melihat berapa orang berkunjung, mengunduh CV, dan mengklik WhatsApp atau LinkedIn, tanpa CMS dan tanpa mengumpulkan data pribadi pengunjung. Pesan WhatsApp dari situs juga memakai template pembuka khusus, jadi Anda tahu pengirim datang dari website.”</p>
+        <p>“Keberhasilan 3 bulan kita ukur dari baseline yang dicatat sebelum rilis dan target yang kita sepakati bersama, bukan dari perasaan saja.”</p>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-scope">
+      <span class="kicker">9 · Batas Rilis Pertama</span>
+      <h2 class="title">MoSCoW: yang dikunci, yang menunggu</h2>
+      <p class="lead">Ini pagar anti-melebar. Ide baru tetap diterima, tetapi masuk change request dengan dampak scope dan jadwal yang jelas.</p>
+      <div class="moscow">
+        <div class="mo must"><h3>MUST — rilis pertama</h3><ul><li>9 section cerita personal branding</li><li>Toggle bahasa EN/ID</li><li>4 studi kasus + filter</li><li>Kontak atas, bawah, back to top</li><li>Unduh CV ATS 1 halaman</li><li>Responsif HP, tablet, desktop</li><li>Analytics dasar tanpa CMS</li></ul></div>
+        <div class="mo"><h3>SHOULD — bila aset siap</h3><ul><li>Foto formal-casual final</li><li>Tautan LinkedIn resmi</li><li>Domain pribadi + HTTPS</li><li>Template WhatsApp atribusi</li></ul></div>
+        <div class="mo"><h3>COULD — tahap berikut</h3><ul><li>Sisi personal Beyond Work yang disetujui</li><li>Studi kasus tambahan terkonfirmasi</li><li>Konten berkala atau blog</li></ul></div>
+        <div class="mo wont"><h3>WON’T — bukan sekarang</h3><ul><li>CMS dan login pengelola</li><li>Komentar pengunjung</li><li>Klaim automation belum terkonfirmasi</li><li>Angka dampak tanpa bukti</li></ul></div>
+      </div>
+      <div class="timeline-steps">
+        <div class="tstep"><div class="n">01</div><h3>Client menyetujui</h3><p>Baseline D1–D16 dan swatch warna disetujui atau direvisi per nomor.</p></div>
+        <div class="tstep"><div class="n">02</div><h3>Aset dikirim</h3><p>Foto, LinkedIn, konfirmasi studi kasus, dan audit skill diterima.</p></div>
+        <div class="tstep"><div class="n">03</div><h3>Finalisasi</h3><p>Placeholder diganti aset asli, copy EN/ID dirapikan, uji HP dan desktop.</p></div>
+        <div class="tstep"><div class="n">04</div><h3>Rilis</h3><p>Domain pribadi, HTTPS, analytics aktif, baseline perekrut tercatat.</p></div>
+        <div class="tstep"><div class="n">05</div><h3>Ukur 3 bulan</h3><p>Kunjungan, unduhan CV, dan kontak perekrut dibandingkan dengan baseline.</p></div>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-qa">
+      <span class="kicker">10 · Antisipasi Pertanyaan</span>
+      <h2 class="title">Jawaban siap pakai</h2>
+      <div class="qa">
+        <details><summary>Kenapa kontak ada di atas dan di bawah sekaligus?</summary><p>Di atas untuk perekrut yang sudah yakin dan tidak ingin scroll jauh. Di bawah untuk pengunjung yang baru selesai membaca cerita dan bukti. Dua-duanya mengarah ke email dan WhatsApp yang sama.</p></details>
+        <details><summary>Kenapa pengalaman saya tidak ditampilkan semuanya secara panjang?</summary><p>Semuanya tetap ada di Journey dan CV ATS. Di website, yang ditonjolkan adalah bukti terkuat supaya mudah diingat. Halaman yang terlalu panjang terasa seperti CV dan orang berhenti membaca sebelum sampai kontak.</p></details>
+        <details><summary>Kenapa tidak ada angka, misalnya jumlah bug yang ditemukan?</summary><p>Karena angka tanpa periode, cakupan, dan peran bisa disalahartikan dan sulit dipertahankan saat interview. Bila Anda punya angka dengan bukti dan konteks jelas, kami tampilkan. GPA tetap tampil sesuai permintaan Anda.</p></details>
+        <details><summary>Kenapa analytics tidak butuh CMS?</summary><p>CMS adalah alat mengubah isi website. Analytics adalah alat menghitung kunjungan dan klik. Untuk tahu berapa orang berkunjung dan mengunduh CV, analytics dasar sudah cukup dan jauh lebih ringan dirawat.</p></details>
+        <details><summary>Kenapa foto dan LinkedIn masih placeholder?</summary><p>Karena keduanya elemen kepercayaan utama. Kami tidak memakai foto orang lain atau menebak URL LinkedIn. Begitu foto formal-casual dan tautan resmi Anda kirim, placeholder langsung diganti dan rilis final bisa dinyatakan selesai.</p></details>
+        <details><summary>Bolehkah nanti menambah blog atau konten lain?</summary><p>Boleh, dan memang disiapkan jalurnya. Rilis pertama dikunci dulu supaya cepat terbit dan terukur, lalu konten berkala masuk change request dengan kebutuhan CMS, jadwal, dan analytics yang dibahas terpisah.</p></details>
+        <details><summary>Apakah nama perusahaan saat ini aman ditampilkan?</summary><p>Itu keputusan Anda per studi kasus. Kami tampilkan hanya ruang lingkup, peran, tools, dan dampak yang Anda konfirmasi aman dari sisi NDA. Bila perlu, nama perusahaan bisa digeneralisasi.</p></details>
+      </div>
+    </section>
+
+    <section class="block reveal" id="p-close" style="padding-bottom:20px">
+      <div class="close-box">
+        <h2>Penutup: minta persetujuan yang jelas</h2>
+        <p>Jangan tutup presentasi dengan “bagaimana menurut Anda?” yang menggantung. Tutup dengan pilihan balasan yang konkret.</p>
+        <div class="say">
+          <p>“Ringkasnya, website ini berubah dari CV online menjadi personal branding dengan tema Beyond the Test Case, kontak mudah dijangkau, bukti studi kasus yang aman, dan hasil yang bisa diukur selama 3 bulan.”</p>
+          <p>“Yang kami butuhkan dari Anda: persetujuan baseline dan warna, foto formal-casual, tautan LinkedIn resmi, konfirmasi empat studi kasus, dan audit skill. Setelah itu kami finalisasi dan siapkan rilis di domain pribadi Anda.”</p>
+        </div>
+        <div class="reply-opts">
+          <div><b>Bila semuanya sesuai</b>Cukup balas: “OK, baseline disetujui” lalu kirim foto dan tautan LinkedIn.</div>
+          <div><b>Bila ada yang ingin diubah</b>Balas per nomor pada daftar konfirmasi A1–F23, misalnya “B3 diganti …”, supaya revisinya tercatat rapi.</div>
+        </div>
+      </div>
+    </section>
+    <footer>Bahan presentasi dummy-cv · Prototipe memakai data yang sudah ada di dummy-cv.html · Foto, LinkedIn, dan konfirmasi studi kasus menunggu client</footer>
+  </div>
+</div>
+</main>
+
+<button id="to-top" type="button" aria-label="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</button>
+
+<div class="modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h3 id="cv-title"></h3><p class="note" id="cv-sub"></p></div>
+      <button class="icon-btn" type="button" id="close-cv" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cv-sheet" id="cv-sheet"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" id="download-cv"></button>
+      <button class="btn btn-ghost" type="button" id="close-cv-2"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+var WA_NUMBER = "6283865753334";
+var state = { lang: "en", filter: "all", mode: "proto", cardMode: {} };
+
+var T = {
+en: {
+  brandSub: "Senior Quality Assurance",
+  nav: [["whosme","Who's Me"],["how","How I Work"],["cases","Case Studies"],["expertise","Expertise"],["journey","Journey"],["skills","Skills"],["beyond","Beyond Work"],["contact","Contact"]],
+  hero: {
+    status: "Open to Opportunities · Remote-Friendly",
+    hi: "Hi, I'm",
+    desc: "Senior Quality Assurance safeguarding release reliability across enterprise systems, with 4 years of experience in enterprise system testing, API and database verification, and web development.",
+    ctaCases: "View Case Studies", ctaCv: "Download ATS CV",
+    location: "South Tangerang, Indonesia"
+  },
+  photo: { title: "Photo coming soon", sub: "Awaiting Sheilla's final formal-casual photo. No stock photo is used here." },
+  facts: [["Role","Senior Quality Assurance"],["Experience","4 Years (Nov 2022 – Present)"],["Education","B.Eng. IT, UGM · GPA 3.57"],["Working style","Collaborative & Detail-Oriented"]],
+  who: {
+    kicker: "Who's Me", title: "Quality is a team habit, not a final checkpoint",
+    main: "I'm <strong>Sheilla Anjani</strong>, a Bachelor of Information Engineering from <strong>Universitas Gadjah Mada</strong> with 4 years of Senior QA experience in enterprise system testing, API &amp; database verification, and web development. I'm passionate about Quality Assurance, learning new things, and collaborating effectively in teams — because the best releases happen when quality is discussed early, not inspected at the end.",
+    chips: ["Enterprise system testing","API & database verification","Web development background","Mentoring & teaching","Detail-oriented","Team collaborator"],
+    values: [
+      ["Curious first","I ask sharp questions early, so unclear requirements surface before they become defects."],
+      ["Clear, not jargon-heavy","Test steps and defect reports that engineers and non-technical stakeholders can act on immediately."],
+      ["Better solutions","Looking beyond the bug itself to the flow, data, and decision behind it."]
+    ]
+  },
+  how: {
+    kicker: "How I Work", title: "Three principles behind every release",
+    lead: "Structured verification habits that surface defects early and keep delivery predictable.",
+    steps: [
+      ["01","Clarity Over Jargon","Write test steps and defect reports that both engineers and non-technical stakeholders can act on immediately.","In plain words: anyone reading my report knows what happened, where, and what to fix."],
+      ["02","Verify the Full Path","Validate not only the UI screen, but also the API contract and underlying database state.","In plain words: what you see on screen must match what the system actually stored."],
+      ["03","Curious & Collaborative","Ask sharp questions early, learn new tools continuously, and partner smoothly across teams.","In plain words: quality improves fastest when QA, developers, product, and business talk early."]
+    ]
+  },
+  cases: {
+    kicker: "Case Studies", title: "Proof, not promises",
+    lead: "Selected enterprise QA, API validation, and web engineering work. Switch each card between what was tested and the outcome.",
+    tabScope: "What Was Tested", tabImpact: "Outcome & Impact",
+    filters: { all:"All", manual:"Manual & Functional", api:"API & Database", web:"Web & UI" },
+    note: "Prototype draft: each case study is pending Sheilla's confirmation of scope, role, tools, outcome, company naming, and NDA limits before publication.",
+    items: [
+      { id:"muf-qa", cat:"manual", catLabel:"Manual & Functional",
+        title:"Enterprise Financing System Testing & Implementation",
+        org:"PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance",
+        scope:"Executed functional, regression, and implementation verification across core enterprise business flows to confirm requirement compliance.",
+        impact:"Intercepted edge-case logic and flow discrepancies prior to production rollout, safeguarding release quality for business users.",
+        tools:["Manual Testing","Flowchart","Test Documentation"] },
+      { id:"muf-api", cat:"api", catLabel:"API & Database",
+        title:"API Contract & Database Integrity Verification",
+        org:"Enterprise System QA · Mandiri Utama Finance",
+        scope:"Verified API payloads and response statuses using Postman, paired with PL/SQL and PostgreSQL queries to audit stored transaction records.",
+        impact:"Prevented data mismatches between frontend interfaces and backend tables while giving engineers clear reproduction evidence.",
+        tools:["Postman","PL/SQL","PostgreSQL"] },
+      { id:"latihid-ui", cat:"web", catLabel:"Web & UI",
+        title:"Learning Portal UI/UX Alignment & Infrastructure Docs",
+        org:"LatihID · Internship",
+        scope:"Documented web infrastructure and updated page interfaces on the Teachable platform to match approved UI/UX designs.",
+        impact:"Improved visual consistency for learners and delivered clear technical documentation for ongoing maintenance.",
+        tools:["UI/UX Alignment","Web Docs","Manual Testing"] },
+      { id:"duxeos-pwa", cat:"web", catLabel:"Web & UI",
+        title:"RFID Attendance PWA Verification & Rollout",
+        org:"Duxeos Software House · Internship",
+        scope:"Built and verified an RFID-based employee attendance Progressive Web App (PWA) for Semesta Play staff check-ins.",
+        impact:"Improved HRD efficiency in calculating employee attendance and reduced manual reconciliation errors.",
+        tools:["PWA Testing","Flowchart","Web Verification"] }
+    ]
+  },
+  exp: {
+    kicker: "Expertise", title: "What I actually test, in plain language",
+    lead: "Four areas that together cover a release end to end, from the business flow a user touches to the data stored underneath.",
+    items: [
+      ["Manual & Functional Testing","Validating business requirements end-to-end across web and enterprise flows before release.","Plainly: I walk the flow like a real user and check every step behaves as promised."],
+      ["API & Database Verification","Checking request and response contracts with Postman and auditing data integrity in PL/SQL and PostgreSQL.","Plainly: I confirm the screen, the system behind it, and the stored data all tell the same story."],
+      ["Test Flow & Documentation","Mapping user flows with flowcharts and writing structured, reproducible test results.","Plainly: every finding is written so a developer can reproduce and fix it without guessing."],
+      ["Cross-Team Collaboration","Partnering with developers, product, and business teams to resolve defects thoroughly.","Plainly: defects get resolved faster when everyone shares the same clear evidence."]
+    ]
+  },
+  journey: {
+    kicker: "Journey", title: "From science class to enterprise QA",
+    lead: "Education, teaching, internships, and four years of enterprise system testing, in the order they happened.",
+    items: [
+      ["2013 – 2016","Science Major","SMAN 1 Surakarta","Participated in a Scientific Paper Competition for high school students in Surakarta. The curiosity about how things work started here."],
+      ["Aug 2017 – May 2021","Tutor of Mathematics and Science","Private Tutor · Surakarta","Helped elementary, junior high, and high school students understand Mathematics and Science subjects clearly and in a structured way."],
+      ["2018 – 2022","Bachelor of Information Engineering","Universitas Gadjah Mada · Yogyakarta","Assistant Lecturer (Aug 2020 – Jun 2022), orientation mentor (Aug – Oct 2020), and tutor for Physics (2019) and Engineering Mathematics (2020).","GPA 3.57"],
+      ["Jul – Sep 2020","Internship","Duxeos Software House · Surakarta","Created an RFID-based attendance system for Semesta Play employees using a Progressive Web App, improving HRD efficiency in calculating attendance."],
+      ["19 Jul – 19 Sep 2021","Internship","LatihID · Yogyakarta","Documented the LatihID website infrastructure and changed the website interface based on UI/UX design using the Teachable platform."],
+      ["Nov 2022 – Present","Enterprise System Testing & Implementation","PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, South Jakarta","Functional and regression testing across enterprise implementation workflows, API contract verification with Postman, transaction integrity audits via PL/SQL and PostgreSQL, and structured test documentation with engineering and business teams before release.","now"]
+    ]
+  },
+  skills: {
+    kicker: "Skills", title: "A focused toolkit",
+    lead: "Core manual testing, API and SQL verification, flow documentation, and cross-team collaboration strengths.",
+    groups: [
+      ["QA Core & Process",["Manual Testing","Documenting Test Result","Flowchart"]],
+      ["API, Database & Office",["Postman","PL/SQL","PostgreSQL","Microsoft Office"]],
+      ["Collaboration & Strengths",["Teamwork","Detail Oriented","Cross-Team Communication"]]
+    ],
+    note: "Prototype draft: every skill will be audited with Sheilla (used at work, used before, learning, or omitted) before publication. Nothing unconfirmed is listed."
+  },
+  beyond: {
+    kicker: "Beyond Work", title: "Teaching is part of how I think",
+    lead: "Mentoring and tutoring shaped the way I explain defects, document findings, and help teams understand quality.",
+    items: [
+      ["2020 – 2022","Assistant Lecturer","Coordinating students, proofreading assignments, and inputting grades at Universitas Gadjah Mada."],
+      ["2017 – 2021","Private Tutor","Mathematics and Science tutoring for elementary to high school students in Surakarta."],
+      ["2019 – 2020","Academic Tutor & Mentor","Physics and Engineering Mathematics tutoring, plus mentoring a group of new students during orientation."]
+    ]
+  },
+  contact: {
+    title: "Looking for a Senior Quality Assurance Engineer?",
+    lead: "Open to Senior QA opportunities, technical interviews, and product quality discussions. The fastest way to reach me is WhatsApp or email.",
+    email: "Email Sheilla", linkedin: "LinkedIn · coming soon",
+    meta: "South Tangerang, Indonesia · Open to Remote & Hybrid Roles · CV ATS available in English and Indonesian"
+  },
+  footer: "Sheilla Anjani · Beyond the Test Case — Looking beyond bugs, focusing on better solutions.",
+  waPrefill: "Hi Sheilla, I found your personal branding site (Beyond the Test Case) and would like to discuss a QA opportunity.",
+  cv: { title:"ATS-Friendly CV Preview", sub:"1 page, no photo, English. Download saves a plain-text ATS version.",
+        download:"Download CV (.txt)", close:"Close", summary:"Summary", skills:"Skills & Tools",
+        experience:"Work Experience", education:"Education & Academic Mentoring" }
+},
+id: {
+  brandSub: "Senior Quality Assurance",
+  nav: [["whosme","Who's Me"],["how","Cara Saya Bekerja"],["cases","Studi Kasus"],["expertise","Expertise"],["journey","Journey"],["skills","Skills"],["beyond","Beyond Work"],["contact","Kontak"]],
+  hero: {
+    status: "Terbuka untuk Peluang Kerja · Remote-Friendly",
+    hi: "Halo, saya",
+    desc: "Senior Quality Assurance yang menjaga keandalan rilis sistem enterprise, dengan pengalaman 4 tahun dalam pengujian sistem enterprise, verifikasi API dan basis data, serta pengembangan web.",
+    ctaCases: "Lihat Studi Kasus", ctaCv: "Unduh CV ATS",
+    location: "Tangerang Selatan, Indonesia"
+  },
+  photo: { title: "Foto segera hadir", sub: "Menunggu foto formal-casual final dari Sheilla. Tidak ada foto stok yang dipakai di sini." },
+  facts: [["Peran","Senior Quality Assurance"],["Pengalaman","4 Tahun (Nov 2022 – Sekarang)"],["Pendidikan","S1 Teknik Informasi UGM · GPA 3.57"],["Gaya kerja","Kolaboratif & Detail-Oriented"]],
+  who: {
+    kicker: "Who's Me", title: "Kualitas adalah kebiasaan tim, bukan pemeriksaan terakhir",
+    main: "Saya <strong>Sheilla Anjani</strong>, lulusan S1 Teknik Informasi <strong>Universitas Gadjah Mada</strong> dengan pengalaman 4 tahun sebagai Senior QA dalam pengujian sistem enterprise, verifikasi API &amp; basis data, serta pengembangan web. Saya antusias di Quality Assurance, terus mempelajari hal baru, dan solid bekerja dalam tim — karena rilis terbaik lahir saat kualitas dibahas sejak awal, bukan diperiksa di akhir.",
+    chips: ["Pengujian sistem enterprise","Verifikasi API & basis data","Latar belakang pengembangan web","Mentoring & mengajar","Detail-oriented","Kolaborator tim"],
+    values: [
+      ["Penasaran lebih dulu","Saya menggali pertanyaan tajam sejak awal, agar kebutuhan yang belum jelas muncul sebelum menjadi defek."],
+      ["Jelas, bebas jargon","Langkah uji dan laporan defek yang langsung bisa ditindaklanjuti developer maupun tim non-teknis."],
+      ["Solusi yang lebih baik","Melihat melampaui bug itu sendiri, ke alur, data, dan keputusan di baliknya."]
+    ]
+  },
+  how: {
+    kicker: "Cara Saya Bekerja", title: "Tiga prinsip di balik setiap rilis",
+    lead: "Pendekatan terstruktur untuk menemukan cacat sistem sejak dini dan menjaga ketepatan jadwal rilis.",
+    steps: [
+      ["01","Jelas & Bebas Ambiguitas","Menyusun langkah uji dan laporan defek yang langsung dapat ditindaklanjuti oleh developer maupun tim non-teknis.","Bahasa awamnya: siapa pun yang membaca laporan saya tahu apa yang terjadi, di mana, dan apa yang harus diperbaiki."],
+      ["02","Verifikasi Menyeluruh","Memastikan ketepatan mulai dari tampilan antarmuka, kontrak API, hingga kondisi data di database.","Bahasa awamnya: yang terlihat di layar harus sama dengan yang benar-benar tersimpan di sistem."],
+      ["03","Adaptif & Kolaboratif","Proaktif menggali kebutuhan sejak awal, terus mempelajari hal baru, dan solid bekerja sama dalam tim.","Bahasa awamnya: kualitas naik paling cepat saat QA, developer, product, dan bisnis bicara sejak awal."]
+    ]
+  },
+  cases: {
+    kicker: "Studi Kasus", title: "Bukti, bukan janji",
+    lead: "Rangkuman pengalaman pengujian sistem enterprise, validasi API, dan pengembangan web. Geser tiap kartu antara yang diuji dan hasilnya.",
+    tabScope: "Yang Diuji", tabImpact: "Hasil & Dampak",
+    filters: { all:"Semua", manual:"Manual & Functional", api:"API & Database", web:"Web & UI" },
+    note: "Draft prototipe: setiap studi kasus menunggu konfirmasi Sheilla soal ruang lingkup, peran, tools, hasil, nama perusahaan, dan batas NDA sebelum diterbitkan.",
+    items: [
+      { id:"muf-qa", cat:"manual", catLabel:"Manual & Functional",
+        title:"Pengujian & Implementasi Sistem Pembiayaan Enterprise",
+        org:"PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance",
+        scope:"Menjalankan pengujian fungsional, regresi, dan verifikasi implementasi pada alur bisnis sistem enterprise untuk memastikan kesesuaian kebutuhan.",
+        impact:"Menangkap ketidaksesuaian logika dan skenario batas sejak dini sebelum rilis produksi sehingga kualitas rilis terjaga bagi pengguna bisnis.",
+        tools:["Manual Testing","Flowchart","Dokumentasi Uji"] },
+      { id:"muf-api", cat:"api", catLabel:"API & Database",
+        title:"Validasi Kontrak API & Integritas Basis Data",
+        org:"Enterprise System QA · Mandiri Utama Finance",
+        scope:"Memverifikasi payload dan respons API menggunakan Postman, disertai query PL/SQL dan PostgreSQL untuk mengaudit data transaksi tersimpan.",
+        impact:"Mencegah ketidaksinkronan data antara antarmuka frontend dan tabel database serta mempercepat developer mereproduksi temuan.",
+        tools:["Postman","PL/SQL","PostgreSQL"] },
+      { id:"latihid-ui", cat:"web", catLabel:"Web & UI",
+        title:"Penyesuaian UI/UX & Dokumentasi Portal Belajar",
+        org:"LatihID · Magang",
+        scope:"Mendokumentasikan infrastruktur website dan memperbarui antarmuka di platform Teachable sesuai rancangan UI/UX yang disetujui.",
+        impact:"Meningkatkan konsistensi tampilan bagi pengguna serta menyediakan dokumentasi teknis yang rapi bagi tim pengelola.",
+        tools:["UI/UX Alignment","Dokumentasi Web","Manual Testing"] },
+      { id:"duxeos-pwa", cat:"web", catLabel:"Web & UI",
+        title:"Verifikasi & Implementasi PWA Presensi RFID",
+        org:"Duxeos Software House · Magang",
+        scope:"Membangun dan memverifikasi aplikasi Progressive Web App (PWA) presensi berbasis RFID untuk karyawan Semesta Play.",
+        impact:"Meningkatkan efisiensi tim HRD dalam menghitung rekap kehadiran karyawan secara akurat.",
+        tools:["Pengujian PWA","Flowchart","Verifikasi Web"] }
+    ]
+  },
+  exp: {
+    kicker: "Expertise", title: "Yang benar-benar saya uji, dengan bahasa awam",
+    lead: "Empat area yang bersama-sama mencakup satu rilis dari ujung ke ujung, dari alur bisnis yang disentuh pengguna sampai data yang tersimpan di bawahnya.",
+    items: [
+      ["Manual & Functional Testing","Memvalidasi alur bisnis web dan sistem enterprise secara menyeluruh sebelum rilis.","Bahasa awamnya: saya menyusuri alur seperti pengguna asli dan memastikan tiap langkah berperilaku sesuai janji."],
+      ["Verifikasi API & Basis Data","Menguji kontrak request dan response dengan Postman serta mengaudit data di PL/SQL dan PostgreSQL.","Bahasa awamnya: saya memastikan layar, sistem di belakangnya, dan data tersimpan bercerita hal yang sama."],
+      ["Dokumentasi & Alur Uji","Memetakan alur lewat flowchart dan menyusun laporan hasil uji yang terstruktur dan mudah direproduksi.","Bahasa awamnya: tiap temuan ditulis agar developer bisa mereproduksi dan memperbaikinya tanpa menebak."],
+      ["Kolaborasi Lintas Tim","Berkolaborasi aktif dengan developer, product, dan bisnis untuk menuntaskan temuan defek secara akurat.","Bahasa awamnya: defek selesai lebih cepat saat semua pihak berbagi bukti yang sama dan jelas."]
+    ]
+  },
+  journey: {
+    kicker: "Journey", title: "Dari kelas IPA sampai QA enterprise",
+    lead: "Pendidikan, mengajar, magang, dan empat tahun pengujian sistem enterprise, sesuai urutan terjadinya.",
+    items: [
+      ["2013 – 2016","Jurusan IPA","SMAN 1 Surakarta","Berpartisipasi dalam Lomba Karya Tulis Ilmiah tingkat SMA di Surakarta. Rasa penasaran tentang cara kerja sesuatu berawal di sini."],
+      ["Agu 2017 – Mei 2021","Tutor Matematika & IPA","Tutor Privat · Surakarta","Membantu siswa SD, SMP, dan SMA memahami materi Matematika dan IPA secara jelas dan terstruktur."],
+      ["2018 – 2022","S1 Teknik Informasi","Universitas Gadjah Mada · Yogyakarta","Asisten Dosen (Agu 2020 – Jun 2022), mentor orientasi mahasiswa baru (Agu – Okt 2020), serta tutor Fisika (2019) dan Matematika Teknik Elektro (2020).","GPA 3.57"],
+      ["Jul – Sep 2020","Magang","Duxeos Software House · Surakarta","Membuat sistem presensi berbasis RFID untuk karyawan Semesta Play menggunakan Progressive Web App (PWA), meningkatkan efisiensi perhitungan absensi oleh HRD."],
+      ["19 Jul – 19 Sep 2021","Magang","LatihID · Yogyakarta","Mendokumentasikan infrastruktur website LatihID dan menyesuaikan antarmuka website berdasarkan desain UI/UX menggunakan platform Teachable."],
+      ["Nov 2022 – Sekarang","Pengujian & Implementasi Sistem Enterprise","PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, Jakarta Selatan","Pengujian fungsional dan regresi pada implementasi alur sistem enterprise, verifikasi kontrak API menggunakan Postman, audit integritas data melalui PL/SQL dan PostgreSQL, serta dokumentasi hasil uji terstruktur bersama tim engineering dan bisnis sebelum rilis.","now"]
+    ]
+  },
+  skills: {
+    kicker: "Skills", title: "Perangkat yang fokus",
+    lead: "Pengujian manual, verifikasi API & SQL, dokumentasi alur uji, serta ketelitian dalam kolaborasi tim.",
+    groups: [
+      ["Inti QA & Proses",["Manual Testing","Documenting Test Result","Flowchart"]],
+      ["API, Basis Data & Office",["Postman","PL/SQL","PostgreSQL","Microsoft Office"]],
+      ["Kolaborasi & Kekuatan",["Teamwork","Detail Oriented","Komunikasi Lintas Tim"]]
+    ],
+    note: "Draft prototipe: setiap skill akan diaudit bersama Sheilla (dipakai di pekerjaan, pernah dipakai, sedang dipelajari, atau tidak dicantumkan) sebelum diterbitkan. Tidak ada yang belum terkonfirmasi yang dicantumkan."
+  },
+  beyond: {
+    kicker: "Beyond Work", title: "Mengajar adalah bagian dari cara saya berpikir",
+    lead: "Mentoring dan tutoring membentuk cara saya menjelaskan defek, mendokumentasikan temuan, dan membantu tim memahami kualitas.",
+    items: [
+      ["2020 – 2022","Asisten Dosen","Mengoordinasikan mahasiswa, memeriksa tugas, dan menginput nilai di Universitas Gadjah Mada."],
+      ["2017 – 2021","Tutor Privat","Tutor Matematika dan IPA untuk siswa SD sampai SMA di Surakarta."],
+      ["2019 – 2020","Tutor & Mentor Akademik","Tutor Fisika dan Matematika Teknik Elektro, serta mentor kelompok mahasiswa baru selama masa orientasi."]
+    ]
+  },
+  contact: {
+    title: "Sedang mencari Senior Quality Assurance Engineer?",
+    lead: "Terbuka untuk peluang Senior QA, jadwal wawancara, maupun diskusi kebutuhan tim QA Anda. Cara tercepat menghubungi saya lewat WhatsApp atau email.",
+    email: "Email Sheilla", linkedin: "LinkedIn · segera hadir",
+    meta: "Tangerang Selatan, Indonesia · Terbuka untuk Kerja Remote & Hybrid · CV ATS tersedia bahasa Inggris dan Indonesia"
+  },
+  footer: "Sheilla Anjani · Beyond the Test Case — Looking beyond bugs, focusing on better solutions.",
+  waPrefill: "Halo Sheilla, saya menemukan situs personal branding Anda (Beyond the Test Case) dan ingin berdiskusi mengenai peluang kerja QA.",
+  cv: { title:"Pratinjau CV Ramah ATS", sub:"1 halaman, tanpa foto, bahasa Indonesia. Unduhan menyimpan versi teks polos ramah ATS.",
+        download:"Unduh CV (.txt)", close:"Tutup", summary:"Ringkasan", skills:"Keahlian & Tools",
+        experience:"Pengalaman Kerja", education:"Pendidikan & Aktivitas Akademik" }
+}
+};
+
+var EXP_ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>'
+];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function get(obj, path){ return path.split(".").reduce(function(a,k){ return a ? a[k] : ""; }, obj); }
+
+function render(){
+  var t = T[state.lang];
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.textContent = get(t, el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-lang") === state.lang);
+  });
+  /* subnav */
+  var navItems = state.mode === "proto" ? t.nav :
+    [["p-open","Pembuka"],["p-change","Perubahan Besar"],["p-map","Revisi → Tindakan"],["p-story","Urutan Cerita"],["p-decisions","Keputusan D1–D16"],["p-color","Warna"],["p-guard","Keamanan Klaim"],["p-needs","Kebutuhan Client"],["p-measure","Analytics"],["p-scope","MoSCoW"],["p-qa","Antisipasi"],["p-close","Penutup"]];
+  document.getElementById("subnav").innerHTML = navItems.map(function(n){
+    return '<a href="#'+n[0]+'">'+esc(n[1])+'</a>';
+  }).join("");
+  /* facts */
+  document.getElementById("fact-rows").innerHTML = t.facts.map(function(f){
+    return '<div class="fact"><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>';
+  }).join("");
+  /* who */
+  document.getElementById("who-main").innerHTML = t.who.main;
+  document.getElementById("who-chips").innerHTML = t.who.chips.map(function(c){
+    return '<span class="tag">'+esc(c)+'</span>';
+  }).join("");
+  document.getElementById("who-values").innerHTML = t.who.values.map(function(v){
+    return '<div class="value"><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p></div>';
+  }).join("");
+  /* how */
+  document.getElementById("how-steps").innerHTML = t.how.steps.map(function(s){
+    return '<article class="card step"><span class="num">'+s[0]+'</span><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p><p class="plain">'+esc(s[3])+'</p></article>';
+  }).join("");
+  /* cases */
+  document.getElementById("filter-bar").innerHTML = Object.keys(t.cases.filters).map(function(k){
+    return '<button type="button" class="filter-btn'+(state.filter===k?" active":"")+'" data-filter="'+k+'">'+esc(t.cases.filters[k])+'</button>';
+  }).join("");
+  document.querySelectorAll(".filter-btn").forEach(function(b){
+    b.addEventListener("click", function(){ state.filter = b.getAttribute("data-filter"); render(); });
+  });
+  var items = t.cases.items.filter(function(p){ return state.filter==="all" || p.cat===state.filter; });
+  document.getElementById("case-grid").innerHTML = items.map(function(p){
+    var mode = state.cardMode[p.id] || "scope";
+    return '<article class="card case-card">'
+      + '<span class="case-cat">'+esc(p.catLabel)+'</span>'
+      + '<h3>'+esc(p.title)+'</h3><p class="case-org">'+esc(p.org)+'</p>'
+      + '<div class="case-toggle" role="group">'
+      +   '<button type="button" class="'+(mode==="scope"?"active":"")+'" data-card="'+p.id+'" data-mode="scope">'+esc(t.cases.tabScope)+'</button>'
+      +   '<button type="button" class="'+(mode==="impact"?"active":"")+'" data-card="'+p.id+'" data-mode="impact">'+esc(t.cases.tabImpact)+'</button>'
+      + '</div>'
+      + '<div class="case-body'+(mode==="impact"?" impact":"")+'">'+esc(mode==="scope"?p.scope:p.impact)+'</div>'
+      + '<div class="tag-row">'+p.tools.slice(0,3).map(function(tool){ return '<span class="tag">'+esc(tool)+'</span>'; }).join("")+'</div>'
+      + '</article>';
+  }).join("");
+  document.querySelectorAll(".case-toggle button").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.cardMode[b.getAttribute("data-card")] = b.getAttribute("data-mode"); render();
+    });
+  });
+  /* expertise */
+  document.getElementById("exp-grid").innerHTML = t.exp.items.map(function(e,i){
+    return '<article class="card exp-card"><span class="exp-ico">'+EXP_ICONS[i]+'</span><div><h3>'+esc(e[0])+'</h3><p>'+esc(e[1])+'</p><p class="plain">'+esc(e[2])+'</p></div></article>';
+  }).join("");
+  /* journey */
+  document.getElementById("timeline").innerHTML = t.journey.items.map(function(j){
+    var badge = j[4] && j[4]!=="now" ? '<span class="gpa">'+esc(j[4])+'</span>' : "";
+    return '<article class="mile'+(j[4]==="now"?" now":"")+'"><span class="when">'+esc(j[0])+'</span>'
+      + '<h3>'+esc(j[1])+badge+'</h3><p class="org">'+esc(j[2])+'</p><p>'+esc(j[3])+'</p></article>';
+  }).join("");
+  /* skills */
+  document.getElementById("skill-grid").innerHTML = t.skills.groups.map(function(g){
+    return '<article class="card skill-card"><h3>'+esc(g[0])+'</h3><div class="tag-row">'
+      + g[1].map(function(s){ return '<span class="tag">'+esc(s)+'</span>'; }).join("") + '</div></article>';
+  }).join("");
+  /* beyond */
+  document.getElementById("beyond-grid").innerHTML = t.beyond.items.map(function(b){
+    return '<article class="card beyond-card"><span class="when">'+esc(b[0])+'</span><h3>'+esc(b[1])+'</h3><p>'+esc(b[2])+'</p></article>';
+  }).join("");
+  /* whatsapp links with attribution template */
+  var wa = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t.waPrefill);
+  ["wa-top","wa-hero","wa-contact"].forEach(function(id){ document.getElementById(id).href = wa; });
+  renderCv();
+}
+
+function cvLines(){
+  var t = T[state.lang];
+  var lines = [];
+  lines.push("SHEILLA ANJANI");
+  lines.push("Senior Quality Assurance · " + t.hero.location + " · sheilla.anjani@gmail.com");
+  lines.push("");
+  lines.push(t.cv.summary.toUpperCase());
+  lines.push(t.hero.desc);
+  lines.push("");
+  lines.push(t.cv.skills.toUpperCase());
+  t.skills.groups.forEach(function(g){ lines.push(g[0] + ": " + g[1].join(", ")); });
+  lines.push("");
+  lines.push(t.cv.experience.toUpperCase());
+  t.journey.items.slice(3).reverse().forEach(function(j){
+    lines.push(j[1] + " — " + j[2] + " (" + j[0] + ")");
+    lines.push("  " + j[3]);
+  });
+  lines.push("");
+  lines.push(t.cv.education.toUpperCase());
+  [t.journey.items[2], t.journey.items[0]].forEach(function(j){
+    lines.push(j[1] + (j[4] && j[4]!=="now" ? " · " + j[4] : "") + " — " + j[2] + " (" + j[0] + ")");
+    lines.push("  " + j[3]);
+  });
+  return lines;
+}
+function renderCv(){
+  var t = T[state.lang];
+  document.getElementById("cv-title").textContent = t.cv.title;
+  document.getElementById("cv-sub").textContent = t.cv.sub;
+  document.getElementById("download-cv").textContent = t.cv.download;
+  document.getElementById("close-cv-2").textContent = t.cv.close;
+  var html = "";
+  cvLines().forEach(function(l, i){
+    if (i === 0) html += '<div style="font-size:19px;font-weight:800;color:var(--plum)">'+esc(l)+'</div>';
+    else if (l === "") html += "";
+    else if (/^[A-Z][A-Z &]+$/.test(l)) html += "<h4>"+esc(l)+"</h4>";
+    else html += "<p style='margin:3px 0'>"+esc(l.trim())+"</p>";
+  });
+  document.getElementById("cv-sheet").innerHTML = html;
+}
+
+/* mode switch */
+function setMode(mode){
+  state.mode = mode;
+  document.body.classList.toggle("presenting", mode === "present");
+  document.getElementById("mode-proto").classList.toggle("active", mode === "proto");
+  document.getElementById("mode-present").classList.toggle("active", mode === "present");
+  render();
+  window.scrollTo({ top: 0, behavior: "auto" });
+  observeReveals();
+}
+document.getElementById("mode-proto").addEventListener("click", function(){ setMode("proto"); });
+document.getElementById("mode-present").addEventListener("click", function(){ setMode("present"); });
+document.querySelectorAll(".lang-switch button").forEach(function(b){
+  b.addEventListener("click", function(){ state.lang = b.getAttribute("data-lang"); render(); });
+});
+
+/* CV modal */
+var modal = document.getElementById("cv-modal");
+function openCv(){ modal.classList.add("open"); }
+function closeCv(){ modal.classList.remove("open"); }
+document.getElementById("open-cv").addEventListener("click", openCv);
+document.getElementById("open-cv-2").addEventListener("click", openCv);
+document.getElementById("close-cv").addEventListener("click", closeCv);
+document.getElementById("close-cv-2").addEventListener("click", closeCv);
+modal.addEventListener("click", function(e){ if (e.target === modal) closeCv(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeCv(); });
+document.getElementById("download-cv").addEventListener("click", function(){
+  var blob = new Blob([cvLines().join("\n")], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "CV-ATS-Sheilla-Anjani-" + state.lang.toUpperCase() + ".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+
+/* loader: soft brand reveal, max 0.7s, skippable */
+var loader = document.getElementById("loader");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function hideLoader(){ loader.classList.add("done"); }
+document.getElementById("skip-loader").addEventListener("click", hideLoader);
+loader.addEventListener("click", hideLoader);
+setTimeout(hideLoader, reduced ? 60 : 650);
+
+/* reveal at ~half section visible, tall-section fallback */
+var io = null;
+function observeReveals(){
+  if (reduced || !("IntersectionObserver" in window)){
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("visible"); });
+    return;
+  }
+  if (io) io.disconnect();
+  /* Trigger when a section's top crosses ~55% of the viewport height,
+     i.e. roughly half the screen has entered it. rootMargin (instead of a
+     ratio threshold) keeps tall sections and full-page renders visible. */
+  io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add("visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -45% 0px", threshold: 0 });
+  document.querySelectorAll(".reveal:not(.visible)").forEach(function(el){ io.observe(el); });
+  /* Safety fallback: content must never stay transparent if the observer
+     misses (anchor jumps, full-page capture, embedded webviews). */
+  clearTimeout(observeReveals._t);
+  observeReveals._t = setTimeout(function(){
+    document.querySelectorAll(".reveal:not(.visible)").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.height > 0) el.classList.add("visible");
+    });
+  }, 4500);
+}
+
+/* back to top */
+var toTop = document.getElementById("to-top");
+window.addEventListener("scroll", function(){
+  toTop.classList.toggle("show", window.scrollY > 600);
+}, { passive: true });
+toTop.addEventListener("click", function(){
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+});
+
+render();
+observeReveals();
+</script>
+</body>
+</html>
