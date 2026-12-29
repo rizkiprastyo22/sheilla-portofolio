@@ -1,20 +1,29 @@
-import { contentEn } from './content.en';
-import { contentId } from './content.id';
+import { describe, expect, it } from 'vitest';
+import { CONTENT_EN } from './content.en';
+import { CONTENT_ID } from './content.id';
 
-// Paritas EN/ID wajib (penyelarasan 2026-12-29): struktur key dan jumlah
-// item tiap section harus sama di kedua bahasa.
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value && typeof value === 'object') {
-    return Object.fromEntries(
-      Object.entries(value).sort(([a], [b]) => a.localeCompare(b))
-        .map(([k, v]) => [k, shape(v)]));
-  }
-  return typeof value;
+function keys(v: unknown, prefix = ''): string[] {
+  if (Array.isArray(v)) return v.flatMap((x, i) => keys(x, `${prefix}[${i}]`));
+  if (v && typeof v === 'object') return Object.entries(v).flatMap(([k, x]) => keys(x, prefix ? `${prefix}.${k}` : k));
+  return [prefix];
+}
+function strings(v: unknown): string[] {
+  if (typeof v === 'string') return [v];
+  if (Array.isArray(v)) return v.flatMap(strings);
+  if (v && typeof v === 'object') return Object.values(v).flatMap(strings);
+  return [];
 }
 
-describe('content parity EN/ID', () => {
-  it('has identical key structure in both languages', () => {
-    expect(shape(contentEn)).toEqual(shape(contentId));
+describe('content parity', () => {
+  it('EN and ID have identical key structure', () => {
+    expect(keys(CONTENT_ID)).toEqual(keys(CONTENT_EN));
+  });
+  it('no empty strings in either language', () => {
+    expect(strings(CONTENT_EN).every((s) => s.trim().length > 0)).toBe(true);
+    expect(strings(CONTENT_ID).every((s) => s.trim().length > 0)).toBe(true);
+  });
+  it('case ids and categories match across languages', () => {
+    expect(CONTENT_ID.cases.items.map((c) => c.id)).toEqual(CONTENT_EN.cases.items.map((c) => c.id));
+    expect(CONTENT_ID.cases.items.map((c) => c.cat)).toEqual(CONTENT_EN.cases.items.map((c) => c.cat));
   });
 });

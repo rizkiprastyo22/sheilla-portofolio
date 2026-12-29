@@ -1,43 +1,40 @@
-// TODO(Sheilla): isi placeholder dari prototipe 2026-12-18, menunggu balasan client
-// (hold D1-D16). Jangan diterbitkan sebagai klaim final sebelum dikonfirmasi:
-// ruang lingkup/peran/tools/hasil studi kasus, audit skill, foto, LinkedIn.
 import type { PortfolioContent } from './portfolio-content.model';
-
-export const contentId: PortfolioContent = {
+// TODO(Sheilla): placeholder persis prototipe, belum data final client.
+export const CONTENT_ID: PortfolioContent = {
   "brandSub": "Senior Quality Assurance",
   "nav": [
-    {
-      "id": "whosme",
-      "label": "Who's Me"
-    },
-    {
-      "id": "how",
-      "label": "Cara Saya Bekerja"
-    },
-    {
-      "id": "cases",
-      "label": "Studi Kasus"
-    },
-    {
-      "id": "expertise",
-      "label": "Expertise"
-    },
-    {
-      "id": "journey",
-      "label": "Journey"
-    },
-    {
-      "id": "skills",
-      "label": "Skills"
-    },
-    {
-      "id": "beyond",
-      "label": "Beyond Work"
-    },
-    {
-      "id": "contact",
-      "label": "Kontak"
-    }
+    [
+      "whosme",
+      "Who's Me"
+    ],
+    [
+      "how",
+      "Cara Saya Bekerja"
+    ],
+    [
+      "cases",
+      "Studi Kasus"
+    ],
+    [
+      "expertise",
+      "Expertise"
+    ],
+    [
+      "journey",
+      "Journey"
+    ],
+    [
+      "skills",
+      "Skills"
+    ],
+    [
+      "beyond",
+      "Beyond Work"
+    ],
+    [
+      "contact",
+      "Kontak"
+    ]
   ],
   "hero": {
     "status": "Terbuka untuk Peluang Kerja · Remote-Friendly",
@@ -52,22 +49,22 @@ export const contentId: PortfolioContent = {
     "sub": "Menunggu foto formal-casual final dari Sheilla. Tidak ada foto stok yang dipakai di sini."
   },
   "facts": [
-    {
-      "label": "Peran",
-      "value": "Senior Quality Assurance"
-    },
-    {
-      "label": "Pengalaman",
-      "value": "4 Tahun (Nov 2022 – Sekarang)"
-    },
-    {
-      "label": "Pendidikan",
-      "value": "S1 Teknik Informasi UGM · GPA 3.57"
-    },
-    {
-      "label": "Gaya kerja",
-      "value": "Kolaboratif & Detail-Oriented"
-    }
+    [
+      "Peran",
+      "Senior Quality Assurance"
+    ],
+    [
+      "Pengalaman",
+      "4 Tahun (Nov 2022 – Sekarang)"
+    ],
+    [
+      "Pendidikan",
+      "S1 Teknik Informasi UGM · GPA 3.57"
+    ],
+    [
+      "Gaya kerja",
+      "Kolaboratif & Detail-Oriented"
+    ]
   ],
   "who": {
     "kicker": "Who's Me",
@@ -82,18 +79,18 @@ export const contentId: PortfolioContent = {
       "Kolaborator tim"
     ],
     "values": [
-      {
-        "title": "Penasaran lebih dulu",
-        "text": "Saya menggali pertanyaan tajam sejak awal, agar kebutuhan yang belum jelas muncul sebelum menjadi defek."
-      },
-      {
-        "title": "Jelas, bebas jargon",
-        "text": "Langkah uji dan laporan defek yang langsung bisa ditindaklanjuti developer maupun tim non-teknis."
-      },
-      {
-        "title": "Solusi yang lebih baik",
-        "text": "Melihat melampaui bug itu sendiri, ke alur, data, dan keputusan di baliknya."
-      }
+      [
+        "Penasaran lebih dulu",
+        "Saya menggali pertanyaan tajam sejak awal, agar kebutuhan yang belum jelas muncul sebelum menjadi defek."
+      ],
+      [
+        "Jelas, bebas jargon",
+        "Langkah uji dan laporan defek yang langsung bisa ditindaklanjuti developer maupun tim non-teknis."
+      ],
+      [
+        "Solusi yang lebih baik",
+        "Melihat melampaui bug itu sendiri, ke alur, data, dan keputusan di baliknya."
+      ]
     ]
   },
   "how": {
@@ -101,24 +98,24 @@ export const contentId: PortfolioContent = {
     "title": "Tiga prinsip di balik setiap rilis",
     "lead": "Pendekatan terstruktur untuk menemukan cacat sistem sejak dini dan menjaga ketepatan jadwal rilis.",
     "steps": [
-      {
-        "num": "01",
-        "title": "Jelas & Bebas Ambiguitas",
-        "text": "Menyusun langkah uji dan laporan defek yang langsung dapat ditindaklanjuti oleh developer maupun tim non-teknis.",
-        "plain": "Bahasa awamnya: siapa pun yang membaca laporan saya tahu apa yang terjadi, di mana, dan apa yang harus diperbaiki."
-      },
-      {
-        "num": "02",
-        "title": "Verifikasi Menyeluruh",
-        "text": "Memastikan ketepatan mulai dari tampilan antarmuka, kontrak API, hingga kondisi data di database.",
-        "plain": "Bahasa awamnya: yang terlihat di layar harus sama dengan yang benar-benar tersimpan di sistem."
-      },
-      {
-        "num": "03",
-        "title": "Adaptif & Kolaboratif",
-        "text": "Proaktif menggali kebutuhan sejak awal, terus mempelajari hal baru, dan solid bekerja sama dalam tim.",
-        "plain": "Bahasa awamnya: kualitas naik paling cepat saat QA, developer, product, dan bisnis bicara sejak awal."
-      }
+      [
+        "01",
+        "Jelas & Bebas Ambiguitas",
+        "Menyusun langkah uji dan laporan defek yang langsung dapat ditindaklanjuti oleh developer maupun tim non-teknis.",
+        "Bahasa awamnya: siapa pun yang membaca laporan saya tahu apa yang terjadi, di mana, dan apa yang harus diperbaiki."
+      ],
+      [
+        "02",
+        "Verifikasi Menyeluruh",
+        "Memastikan ketepatan mulai dari tampilan antarmuka, kontrak API, hingga kondisi data di database.",
+        "Bahasa awamnya: yang terlihat di layar harus sama dengan yang benar-benar tersimpan di sistem."
+      ],
+      [
+        "03",
+        "Adaptif & Kolaboratif",
+        "Proaktif menggali kebutuhan sejak awal, terus mempelajari hal baru, dan solid bekerja sama dalam tim.",
+        "Bahasa awamnya: kualitas naik paling cepat saat QA, developer, product, dan bisnis bicara sejak awal."
+      ]
     ]
   },
   "cases": {
@@ -193,31 +190,31 @@ export const contentId: PortfolioContent = {
       }
     ]
   },
-  "expertise": {
+  "exp": {
     "kicker": "Expertise",
     "title": "Yang benar-benar saya uji, dengan bahasa awam",
     "lead": "Empat area yang bersama-sama mencakup satu rilis dari ujung ke ujung, dari alur bisnis yang disentuh pengguna sampai data yang tersimpan di bawahnya.",
     "items": [
-      {
-        "title": "Manual & Functional Testing",
-        "text": "Memvalidasi alur bisnis web dan sistem enterprise secara menyeluruh sebelum rilis.",
-        "plain": "Bahasa awamnya: saya menyusuri alur seperti pengguna asli dan memastikan tiap langkah berperilaku sesuai janji."
-      },
-      {
-        "title": "Verifikasi API & Basis Data",
-        "text": "Menguji kontrak request dan response dengan Postman serta mengaudit data di PL/SQL dan PostgreSQL.",
-        "plain": "Bahasa awamnya: saya memastikan layar, sistem di belakangnya, dan data tersimpan bercerita hal yang sama."
-      },
-      {
-        "title": "Dokumentasi & Alur Uji",
-        "text": "Memetakan alur lewat flowchart dan menyusun laporan hasil uji yang terstruktur dan mudah direproduksi.",
-        "plain": "Bahasa awamnya: tiap temuan ditulis agar developer bisa mereproduksi dan memperbaikinya tanpa menebak."
-      },
-      {
-        "title": "Kolaborasi Lintas Tim",
-        "text": "Berkolaborasi aktif dengan developer, product, dan bisnis untuk menuntaskan temuan defek secara akurat.",
-        "plain": "Bahasa awamnya: defek selesai lebih cepat saat semua pihak berbagi bukti yang sama dan jelas."
-      }
+      [
+        "Manual & Functional Testing",
+        "Memvalidasi alur bisnis web dan sistem enterprise secara menyeluruh sebelum rilis.",
+        "Bahasa awamnya: saya menyusuri alur seperti pengguna asli dan memastikan tiap langkah berperilaku sesuai janji."
+      ],
+      [
+        "Verifikasi API & Basis Data",
+        "Menguji kontrak request dan response dengan Postman serta mengaudit data di PL/SQL dan PostgreSQL.",
+        "Bahasa awamnya: saya memastikan layar, sistem di belakangnya, dan data tersimpan bercerita hal yang sama."
+      ],
+      [
+        "Dokumentasi & Alur Uji",
+        "Memetakan alur lewat flowchart dan menyusun laporan hasil uji yang terstruktur dan mudah direproduksi.",
+        "Bahasa awamnya: tiap temuan ditulis agar developer bisa mereproduksi dan memperbaikinya tanpa menebak."
+      ],
+      [
+        "Kolaborasi Lintas Tim",
+        "Berkolaborasi aktif dengan developer, product, dan bisnis untuk menuntaskan temuan defek secara akurat.",
+        "Bahasa awamnya: defek selesai lebih cepat saat semua pihak berbagi bukti yang sama dan jelas."
+      ]
     ]
   },
   "journey": {
@@ -225,103 +222,99 @@ export const contentId: PortfolioContent = {
     "title": "Dari kelas IPA sampai QA enterprise",
     "lead": "Pendidikan, mengajar, magang, dan empat tahun pengujian sistem enterprise, sesuai urutan terjadinya.",
     "items": [
-      {
-        "when": "2013 – 2016",
-        "title": "Jurusan IPA",
-        "org": "SMAN 1 Surakarta",
-        "text": "Berpartisipasi dalam Lomba Karya Tulis Ilmiah tingkat SMA di Surakarta. Rasa penasaran tentang cara kerja sesuatu berawal di sini.",
-        "badge": ""
-      },
-      {
-        "when": "Agu 2017 – Mei 2021",
-        "title": "Tutor Matematika & IPA",
-        "org": "Tutor Privat · Surakarta",
-        "text": "Membantu siswa SD, SMP, dan SMA memahami materi Matematika dan IPA secara jelas dan terstruktur.",
-        "badge": ""
-      },
-      {
-        "when": "2018 – 2022",
-        "title": "S1 Teknik Informasi",
-        "org": "Universitas Gadjah Mada · Yogyakarta",
-        "text": "Asisten Dosen (Agu 2020 – Jun 2022), mentor orientasi mahasiswa baru (Agu – Okt 2020), serta tutor Fisika (2019) dan Matematika Teknik Elektro (2020).",
-        "badge": "GPA 3.57"
-      },
-      {
-        "when": "Jul – Sep 2020",
-        "title": "Magang",
-        "org": "Duxeos Software House · Surakarta",
-        "text": "Membuat sistem presensi berbasis RFID untuk karyawan Semesta Play menggunakan Progressive Web App (PWA), meningkatkan efisiensi perhitungan absensi oleh HRD.",
-        "badge": ""
-      },
-      {
-        "when": "19 Jul – 19 Sep 2021",
-        "title": "Magang",
-        "org": "LatihID · Yogyakarta",
-        "text": "Mendokumentasikan infrastruktur website LatihID dan menyesuaikan antarmuka website berdasarkan desain UI/UX menggunakan platform Teachable.",
-        "badge": ""
-      },
-      {
-        "when": "Nov 2022 – Sekarang",
-        "title": "Pengujian & Implementasi Sistem Enterprise",
-        "org": "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, Jakarta Selatan",
-        "text": "Pengujian fungsional dan regresi pada implementasi alur sistem enterprise, verifikasi kontrak API menggunakan Postman, audit integritas data melalui PL/SQL dan PostgreSQL, serta dokumentasi hasil uji terstruktur bersama tim engineering dan bisnis sebelum rilis.",
-        "badge": "now"
-      }
+      [
+        "2013 – 2016",
+        "Jurusan IPA",
+        "SMAN 1 Surakarta",
+        "Berpartisipasi dalam Lomba Karya Tulis Ilmiah tingkat SMA di Surakarta. Rasa penasaran tentang cara kerja sesuatu berawal di sini."
+      ],
+      [
+        "Agu 2017 – Mei 2021",
+        "Tutor Matematika & IPA",
+        "Tutor Privat · Surakarta",
+        "Membantu siswa SD, SMP, dan SMA memahami materi Matematika dan IPA secara jelas dan terstruktur."
+      ],
+      [
+        "2018 – 2022",
+        "S1 Teknik Informasi",
+        "Universitas Gadjah Mada · Yogyakarta",
+        "Asisten Dosen (Agu 2020 – Jun 2022), mentor orientasi mahasiswa baru (Agu – Okt 2020), serta tutor Fisika (2019) dan Matematika Teknik Elektro (2020).",
+        "GPA 3.57"
+      ],
+      [
+        "Jul – Sep 2020",
+        "Magang",
+        "Duxeos Software House · Surakarta",
+        "Membuat sistem presensi berbasis RFID untuk karyawan Semesta Play menggunakan Progressive Web App (PWA), meningkatkan efisiensi perhitungan absensi oleh HRD."
+      ],
+      [
+        "19 Jul – 19 Sep 2021",
+        "Magang",
+        "LatihID · Yogyakarta",
+        "Mendokumentasikan infrastruktur website LatihID dan menyesuaikan antarmuka website berdasarkan desain UI/UX menggunakan platform Teachable."
+      ],
+      [
+        "Nov 2022 – Sekarang",
+        "Pengujian & Implementasi Sistem Enterprise",
+        "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, Jakarta Selatan",
+        "Pengujian fungsional dan regresi pada implementasi alur sistem enterprise, verifikasi kontrak API menggunakan Postman, audit integritas data melalui PL/SQL dan PostgreSQL, serta dokumentasi hasil uji terstruktur bersama tim engineering dan bisnis sebelum rilis.",
+        "now"
+      ]
     ]
   },
   "skills": {
     "kicker": "Skills",
     "title": "Perangkat yang fokus",
     "lead": "Pengujian manual, verifikasi API & SQL, dokumentasi alur uji, serta ketelitian dalam kolaborasi tim.",
-    "note": "Draft prototipe: setiap skill akan diaudit bersama Sheilla (dipakai di pekerjaan, pernah dipakai, sedang dipelajari, atau tidak dicantumkan) sebelum diterbitkan. Tidak ada yang belum terkonfirmasi yang dicantumkan.",
     "groups": [
-      {
-        "title": "Inti QA & Proses",
-        "items": [
+      [
+        "Inti QA & Proses",
+        [
           "Manual Testing",
           "Documenting Test Result",
           "Flowchart"
         ]
-      },
-      {
-        "title": "API, Basis Data & Office",
-        "items": [
+      ],
+      [
+        "API, Basis Data & Office",
+        [
           "Postman",
           "PL/SQL",
           "PostgreSQL",
           "Microsoft Office"
         ]
-      },
-      {
-        "title": "Kolaborasi & Kekuatan",
-        "items": [
+      ],
+      [
+        "Kolaborasi & Kekuatan",
+        [
           "Teamwork",
           "Detail Oriented",
           "Komunikasi Lintas Tim"
         ]
-      }
-    ]
+      ]
+    ],
+    "note": "Draft prototipe: setiap skill akan diaudit bersama Sheilla (dipakai di pekerjaan, pernah dipakai, sedang dipelajari, atau tidak dicantumkan) sebelum diterbitkan. Tidak ada yang belum terkonfirmasi yang dicantumkan."
   },
   "beyond": {
     "kicker": "Beyond Work",
     "title": "Mengajar adalah bagian dari cara saya berpikir",
     "lead": "Mentoring dan tutoring membentuk cara saya menjelaskan defek, mendokumentasikan temuan, dan membantu tim memahami kualitas.",
     "items": [
-      {
-        "when": "2020 – 2022",
-        "title": "Asisten Dosen",
-        "text": "Mengoordinasikan mahasiswa, memeriksa tugas, dan menginput nilai di Universitas Gadjah Mada."
-      },
-      {
-        "when": "2017 – 2021",
-        "title": "Tutor Privat",
-        "text": "Tutor Matematika dan IPA untuk siswa SD sampai SMA di Surakarta."
-      },
-      {
-        "when": "2019 – 2020",
-        "title": "Tutor & Mentor Akademik",
-        "text": "Tutor Fisika dan Matematika Teknik Elektro, serta mentor kelompok mahasiswa baru selama masa orientasi."
-      }
+      [
+        "2020 – 2022",
+        "Asisten Dosen",
+        "Mengoordinasikan mahasiswa, memeriksa tugas, dan menginput nilai di Universitas Gadjah Mada."
+      ],
+      [
+        "2017 – 2021",
+        "Tutor Privat",
+        "Tutor Matematika dan IPA untuk siswa SD sampai SMA di Surakarta."
+      ],
+      [
+        "2019 – 2020",
+        "Tutor & Mentor Akademik",
+        "Tutor Fisika dan Matematika Teknik Elektro, serta mentor kelompok mahasiswa baru selama masa orientasi."
+      ]
     ]
   },
   "contact": {

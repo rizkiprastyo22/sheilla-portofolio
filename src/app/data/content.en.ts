@@ -1,43 +1,40 @@
-// TODO(Sheilla): isi placeholder dari prototipe 2026-12-18, menunggu balasan client
-// (hold D1-D16). Jangan diterbitkan sebagai klaim final sebelum dikonfirmasi:
-// ruang lingkup/peran/tools/hasil studi kasus, audit skill, foto, LinkedIn.
 import type { PortfolioContent } from './portfolio-content.model';
-
-export const contentEn: PortfolioContent = {
+// TODO(Sheilla): placeholder persis prototipe, belum data final client.
+export const CONTENT_EN: PortfolioContent = {
   "brandSub": "Senior Quality Assurance",
   "nav": [
-    {
-      "id": "whosme",
-      "label": "Who's Me"
-    },
-    {
-      "id": "how",
-      "label": "How I Work"
-    },
-    {
-      "id": "cases",
-      "label": "Case Studies"
-    },
-    {
-      "id": "expertise",
-      "label": "Expertise"
-    },
-    {
-      "id": "journey",
-      "label": "Journey"
-    },
-    {
-      "id": "skills",
-      "label": "Skills"
-    },
-    {
-      "id": "beyond",
-      "label": "Beyond Work"
-    },
-    {
-      "id": "contact",
-      "label": "Contact"
-    }
+    [
+      "whosme",
+      "Who's Me"
+    ],
+    [
+      "how",
+      "How I Work"
+    ],
+    [
+      "cases",
+      "Case Studies"
+    ],
+    [
+      "expertise",
+      "Expertise"
+    ],
+    [
+      "journey",
+      "Journey"
+    ],
+    [
+      "skills",
+      "Skills"
+    ],
+    [
+      "beyond",
+      "Beyond Work"
+    ],
+    [
+      "contact",
+      "Contact"
+    ]
   ],
   "hero": {
     "status": "Open to Opportunities · Remote-Friendly",
@@ -52,22 +49,22 @@ export const contentEn: PortfolioContent = {
     "sub": "Awaiting Sheilla's final formal-casual photo. No stock photo is used here."
   },
   "facts": [
-    {
-      "label": "Role",
-      "value": "Senior Quality Assurance"
-    },
-    {
-      "label": "Experience",
-      "value": "4 Years (Nov 2022 – Present)"
-    },
-    {
-      "label": "Education",
-      "value": "B.Eng. IT, UGM · GPA 3.57"
-    },
-    {
-      "label": "Working style",
-      "value": "Collaborative & Detail-Oriented"
-    }
+    [
+      "Role",
+      "Senior Quality Assurance"
+    ],
+    [
+      "Experience",
+      "4 Years (Nov 2022 – Present)"
+    ],
+    [
+      "Education",
+      "B.Eng. IT, UGM · GPA 3.57"
+    ],
+    [
+      "Working style",
+      "Collaborative & Detail-Oriented"
+    ]
   ],
   "who": {
     "kicker": "Who's Me",
@@ -82,18 +79,18 @@ export const contentEn: PortfolioContent = {
       "Team collaborator"
     ],
     "values": [
-      {
-        "title": "Curious first",
-        "text": "I ask sharp questions early, so unclear requirements surface before they become defects."
-      },
-      {
-        "title": "Clear, not jargon-heavy",
-        "text": "Test steps and defect reports that engineers and non-technical stakeholders can act on immediately."
-      },
-      {
-        "title": "Better solutions",
-        "text": "Looking beyond the bug itself to the flow, data, and decision behind it."
-      }
+      [
+        "Curious first",
+        "I ask sharp questions early, so unclear requirements surface before they become defects."
+      ],
+      [
+        "Clear, not jargon-heavy",
+        "Test steps and defect reports that engineers and non-technical stakeholders can act on immediately."
+      ],
+      [
+        "Better solutions",
+        "Looking beyond the bug itself to the flow, data, and decision behind it."
+      ]
     ]
   },
   "how": {
@@ -101,24 +98,24 @@ export const contentEn: PortfolioContent = {
     "title": "Three principles behind every release",
     "lead": "Structured verification habits that surface defects early and keep delivery predictable.",
     "steps": [
-      {
-        "num": "01",
-        "title": "Clarity Over Jargon",
-        "text": "Write test steps and defect reports that both engineers and non-technical stakeholders can act on immediately.",
-        "plain": "In plain words: anyone reading my report knows what happened, where, and what to fix."
-      },
-      {
-        "num": "02",
-        "title": "Verify the Full Path",
-        "text": "Validate not only the UI screen, but also the API contract and underlying database state.",
-        "plain": "In plain words: what you see on screen must match what the system actually stored."
-      },
-      {
-        "num": "03",
-        "title": "Curious & Collaborative",
-        "text": "Ask sharp questions early, learn new tools continuously, and partner smoothly across teams.",
-        "plain": "In plain words: quality improves fastest when QA, developers, product, and business talk early."
-      }
+      [
+        "01",
+        "Clarity Over Jargon",
+        "Write test steps and defect reports that both engineers and non-technical stakeholders can act on immediately.",
+        "In plain words: anyone reading my report knows what happened, where, and what to fix."
+      ],
+      [
+        "02",
+        "Verify the Full Path",
+        "Validate not only the UI screen, but also the API contract and underlying database state.",
+        "In plain words: what you see on screen must match what the system actually stored."
+      ],
+      [
+        "03",
+        "Curious & Collaborative",
+        "Ask sharp questions early, learn new tools continuously, and partner smoothly across teams.",
+        "In plain words: quality improves fastest when QA, developers, product, and business talk early."
+      ]
     ]
   },
   "cases": {
@@ -193,31 +190,31 @@ export const contentEn: PortfolioContent = {
       }
     ]
   },
-  "expertise": {
+  "exp": {
     "kicker": "Expertise",
     "title": "What I actually test, in plain language",
     "lead": "Four areas that together cover a release end to end, from the business flow a user touches to the data stored underneath.",
     "items": [
-      {
-        "title": "Manual & Functional Testing",
-        "text": "Validating business requirements end-to-end across web and enterprise flows before release.",
-        "plain": "Plainly: I walk the flow like a real user and check every step behaves as promised."
-      },
-      {
-        "title": "API & Database Verification",
-        "text": "Checking request and response contracts with Postman and auditing data integrity in PL/SQL and PostgreSQL.",
-        "plain": "Plainly: I confirm the screen, the system behind it, and the stored data all tell the same story."
-      },
-      {
-        "title": "Test Flow & Documentation",
-        "text": "Mapping user flows with flowcharts and writing structured, reproducible test results.",
-        "plain": "Plainly: every finding is written so a developer can reproduce and fix it without guessing."
-      },
-      {
-        "title": "Cross-Team Collaboration",
-        "text": "Partnering with developers, product, and business teams to resolve defects thoroughly.",
-        "plain": "Plainly: defects get resolved faster when everyone shares the same clear evidence."
-      }
+      [
+        "Manual & Functional Testing",
+        "Validating business requirements end-to-end across web and enterprise flows before release.",
+        "Plainly: I walk the flow like a real user and check every step behaves as promised."
+      ],
+      [
+        "API & Database Verification",
+        "Checking request and response contracts with Postman and auditing data integrity in PL/SQL and PostgreSQL.",
+        "Plainly: I confirm the screen, the system behind it, and the stored data all tell the same story."
+      ],
+      [
+        "Test Flow & Documentation",
+        "Mapping user flows with flowcharts and writing structured, reproducible test results.",
+        "Plainly: every finding is written so a developer can reproduce and fix it without guessing."
+      ],
+      [
+        "Cross-Team Collaboration",
+        "Partnering with developers, product, and business teams to resolve defects thoroughly.",
+        "Plainly: defects get resolved faster when everyone shares the same clear evidence."
+      ]
     ]
   },
   "journey": {
@@ -225,103 +222,99 @@ export const contentEn: PortfolioContent = {
     "title": "From science class to enterprise QA",
     "lead": "Education, teaching, internships, and four years of enterprise system testing, in the order they happened.",
     "items": [
-      {
-        "when": "2013 – 2016",
-        "title": "Science Major",
-        "org": "SMAN 1 Surakarta",
-        "text": "Participated in a Scientific Paper Competition for high school students in Surakarta. The curiosity about how things work started here.",
-        "badge": ""
-      },
-      {
-        "when": "Aug 2017 – May 2021",
-        "title": "Tutor of Mathematics and Science",
-        "org": "Private Tutor · Surakarta",
-        "text": "Helped elementary, junior high, and high school students understand Mathematics and Science subjects clearly and in a structured way.",
-        "badge": ""
-      },
-      {
-        "when": "2018 – 2022",
-        "title": "Bachelor of Information Engineering",
-        "org": "Universitas Gadjah Mada · Yogyakarta",
-        "text": "Assistant Lecturer (Aug 2020 – Jun 2022), orientation mentor (Aug – Oct 2020), and tutor for Physics (2019) and Engineering Mathematics (2020).",
-        "badge": "GPA 3.57"
-      },
-      {
-        "when": "Jul – Sep 2020",
-        "title": "Internship",
-        "org": "Duxeos Software House · Surakarta",
-        "text": "Created an RFID-based attendance system for Semesta Play employees using a Progressive Web App, improving HRD efficiency in calculating attendance.",
-        "badge": ""
-      },
-      {
-        "when": "19 Jul – 19 Sep 2021",
-        "title": "Internship",
-        "org": "LatihID · Yogyakarta",
-        "text": "Documented the LatihID website infrastructure and changed the website interface based on UI/UX design using the Teachable platform.",
-        "badge": ""
-      },
-      {
-        "when": "Nov 2022 – Present",
-        "title": "Enterprise System Testing & Implementation",
-        "org": "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, South Jakarta",
-        "text": "Functional and regression testing across enterprise implementation workflows, API contract verification with Postman, transaction integrity audits via PL/SQL and PostgreSQL, and structured test documentation with engineering and business teams before release.",
-        "badge": "now"
-      }
+      [
+        "2013 – 2016",
+        "Science Major",
+        "SMAN 1 Surakarta",
+        "Participated in a Scientific Paper Competition for high school students in Surakarta. The curiosity about how things work started here."
+      ],
+      [
+        "Aug 2017 – May 2021",
+        "Tutor of Mathematics and Science",
+        "Private Tutor · Surakarta",
+        "Helped elementary, junior high, and high school students understand Mathematics and Science subjects clearly and in a structured way."
+      ],
+      [
+        "2018 – 2022",
+        "Bachelor of Information Engineering",
+        "Universitas Gadjah Mada · Yogyakarta",
+        "Assistant Lecturer (Aug 2020 – Jun 2022), orientation mentor (Aug – Oct 2020), and tutor for Physics (2019) and Engineering Mathematics (2020).",
+        "GPA 3.57"
+      ],
+      [
+        "Jul – Sep 2020",
+        "Internship",
+        "Duxeos Software House · Surakarta",
+        "Created an RFID-based attendance system for Semesta Play employees using a Progressive Web App, improving HRD efficiency in calculating attendance."
+      ],
+      [
+        "19 Jul – 19 Sep 2021",
+        "Internship",
+        "LatihID · Yogyakarta",
+        "Documented the LatihID website infrastructure and changed the website interface based on UI/UX design using the Teachable platform."
+      ],
+      [
+        "Nov 2022 – Present",
+        "Enterprise System Testing & Implementation",
+        "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, South Jakarta",
+        "Functional and regression testing across enterprise implementation workflows, API contract verification with Postman, transaction integrity audits via PL/SQL and PostgreSQL, and structured test documentation with engineering and business teams before release.",
+        "now"
+      ]
     ]
   },
   "skills": {
     "kicker": "Skills",
     "title": "A focused toolkit",
     "lead": "Core manual testing, API and SQL verification, flow documentation, and cross-team collaboration strengths.",
-    "note": "Prototype draft: every skill will be audited with Sheilla (used at work, used before, learning, or omitted) before publication. Nothing unconfirmed is listed.",
     "groups": [
-      {
-        "title": "QA Core & Process",
-        "items": [
+      [
+        "QA Core & Process",
+        [
           "Manual Testing",
           "Documenting Test Result",
           "Flowchart"
         ]
-      },
-      {
-        "title": "API, Database & Office",
-        "items": [
+      ],
+      [
+        "API, Database & Office",
+        [
           "Postman",
           "PL/SQL",
           "PostgreSQL",
           "Microsoft Office"
         ]
-      },
-      {
-        "title": "Collaboration & Strengths",
-        "items": [
+      ],
+      [
+        "Collaboration & Strengths",
+        [
           "Teamwork",
           "Detail Oriented",
           "Cross-Team Communication"
         ]
-      }
-    ]
+      ]
+    ],
+    "note": "Prototype draft: every skill will be audited with Sheilla (used at work, used before, learning, or omitted) before publication. Nothing unconfirmed is listed."
   },
   "beyond": {
     "kicker": "Beyond Work",
     "title": "Teaching is part of how I think",
     "lead": "Mentoring and tutoring shaped the way I explain defects, document findings, and help teams understand quality.",
     "items": [
-      {
-        "when": "2020 – 2022",
-        "title": "Assistant Lecturer",
-        "text": "Coordinating students, proofreading assignments, and inputting grades at Universitas Gadjah Mada."
-      },
-      {
-        "when": "2017 – 2021",
-        "title": "Private Tutor",
-        "text": "Mathematics and Science tutoring for elementary to high school students in Surakarta."
-      },
-      {
-        "when": "2019 – 2020",
-        "title": "Academic Tutor & Mentor",
-        "text": "Physics and Engineering Mathematics tutoring, plus mentoring a group of new students during orientation."
-      }
+      [
+        "2020 – 2022",
+        "Assistant Lecturer",
+        "Coordinating students, proofreading assignments, and inputting grades at Universitas Gadjah Mada."
+      ],
+      [
+        "2017 – 2021",
+        "Private Tutor",
+        "Mathematics and Science tutoring for elementary to high school students in Surakarta."
+      ],
+      [
+        "2019 – 2020",
+        "Academic Tutor & Mentor",
+        "Physics and Engineering Mathematics tutoring, plus mentoring a group of new students during orientation."
+      ]
     ]
   },
   "contact": {
