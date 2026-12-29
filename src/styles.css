@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Token CSS (keputusan penyelarasan 2026-12-29: token dibaca Tailwind v4).
+   Palet prototipe: purple #6D28D9, plum, lavender, light mode saja.
+   TODO(Sheilla): swatch hex menunggu persetujuan client (D11). */
+@theme {
+  --color-canvas: #fcfbff;
+  --color-card: #ffffff;
+  --color-lav: #f5f3ff;
+  --color-lav-2: #ede9fe;
+  --color-lav-3: #ddd6fe;
+  --color-purple: #6d28d9;
+  --color-purple-dark: #5b21b6;
+  --color-violet: #8b5cf6;
+  --color-plum: #2e1065;
+  --color-body: #43335e;
+  --color-muted: #6f6390;
+  --color-line: #e9e4f5;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(900px 460px at 92% -4%, rgba(139, 92, 246, .14), transparent 62%),
+    radial-gradient(720px 420px at -6% 14%, rgba(196, 181, 253, .20), transparent 60%),
+    var(--color-canvas);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-lav-3); }
+:focus-visible { outline: 3px solid var(--color-violet); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
