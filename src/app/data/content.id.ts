@@ -37,7 +37,7 @@ export const CONTENT_ID: PortfolioContent = {
     ]
   ],
   "hero": {
-    "status": "Terbuka untuk Peluang Kerja · Remote-Friendly",
+    "status": "Terbuka untuk Peluang Kerja, Remote-Friendly",
     "hi": "Halo, saya",
     "desc": "Senior Quality Assurance yang menjaga keandalan rilis sistem enterprise, dengan pengalaman 4 tahun dalam pengujian sistem enterprise, verifikasi API dan basis data, serta pengembangan web.",
     "ctaCases": "Lihat Studi Kasus",
@@ -59,7 +59,7 @@ export const CONTENT_ID: PortfolioContent = {
     ],
     [
       "Pendidikan",
-      "S1 Teknik Informasi UGM · GPA 3.57"
+      "S1 Teknik Informasi UGM, GPA 3.57"
     ],
     [
       "Gaya kerja",
@@ -136,7 +136,7 @@ export const CONTENT_ID: PortfolioContent = {
         "cat": "manual",
         "catLabel": "Manual & Functional",
         "title": "Pengujian & Implementasi Sistem Pembiayaan Enterprise",
-        "org": "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance",
+        "org": "PT Bumi Amartha Teknologi Mandiri, Client: Mandiri Utama Finance",
         "scope": "Menjalankan pengujian fungsional, regresi, dan verifikasi implementasi pada alur bisnis sistem enterprise untuk memastikan kesesuaian kebutuhan.",
         "impact": "Menangkap ketidaksesuaian logika dan skenario batas sejak dini sebelum rilis produksi sehingga kualitas rilis terjaga bagi pengguna bisnis.",
         "tools": [
@@ -150,7 +150,7 @@ export const CONTENT_ID: PortfolioContent = {
         "cat": "api",
         "catLabel": "API & Database",
         "title": "Validasi Kontrak API & Integritas Basis Data",
-        "org": "Enterprise System QA · Mandiri Utama Finance",
+        "org": "Enterprise System QA, Mandiri Utama Finance",
         "scope": "Memverifikasi payload dan respons API menggunakan Postman, disertai query PL/SQL dan PostgreSQL untuk mengaudit data transaksi tersimpan.",
         "impact": "Mencegah ketidaksinkronan data antara antarmuka frontend dan tabel database serta mempercepat developer mereproduksi temuan.",
         "tools": [
@@ -164,7 +164,7 @@ export const CONTENT_ID: PortfolioContent = {
         "cat": "web",
         "catLabel": "Web & UI",
         "title": "Penyesuaian UI/UX & Dokumentasi Portal Belajar",
-        "org": "LatihID · Magang",
+        "org": "LatihID, Magang",
         "scope": "Mendokumentasikan infrastruktur website dan memperbarui antarmuka di platform Teachable sesuai rancangan UI/UX yang disetujui.",
         "impact": "Meningkatkan konsistensi tampilan bagi pengguna serta menyediakan dokumentasi teknis yang rapi bagi tim pengelola.",
         "tools": [
@@ -178,7 +178,7 @@ export const CONTENT_ID: PortfolioContent = {
         "cat": "web",
         "catLabel": "Web & UI",
         "title": "Verifikasi & Implementasi PWA Presensi RFID",
-        "org": "Duxeos Software House · Magang",
+        "org": "Duxeos Software House, Magang",
         "scope": "Membangun dan memverifikasi aplikasi Progressive Web App (PWA) presensi berbasis RFID untuk karyawan Semesta Play.",
         "impact": "Meningkatkan efisiensi tim HRD dalam menghitung rekap kehadiran karyawan secara akurat.",
         "tools": [
@@ -230,32 +230,32 @@ export const CONTENT_ID: PortfolioContent = {
       [
         "Agu 2017 – Mei 2021",
         "Tutor Matematika & IPA",
-        "Tutor Privat · Surakarta",
+        "Tutor Privat, Surakarta",
         "Membantu siswa SD, SMP, dan SMA memahami materi Matematika dan IPA secara jelas dan terstruktur."
       ],
       [
         "2018 – 2022",
         "S1 Teknik Informasi",
-        "Universitas Gadjah Mada · Yogyakarta",
+        "Universitas Gadjah Mada, Yogyakarta",
         "Asisten Dosen (Agu 2020 – Jun 2022), mentor orientasi mahasiswa baru (Agu – Okt 2020), serta tutor Fisika (2019) dan Matematika Teknik Elektro (2020).",
         "GPA 3.57"
       ],
       [
         "Jul – Sep 2020",
         "Magang",
-        "Duxeos Software House · Surakarta",
+        "Duxeos Software House, Surakarta",
         "Membuat sistem presensi berbasis RFID untuk karyawan Semesta Play menggunakan Progressive Web App (PWA), meningkatkan efisiensi perhitungan absensi oleh HRD."
       ],
       [
         "19 Jul – 19 Sep 2021",
         "Magang",
-        "LatihID · Yogyakarta",
+        "LatihID, Yogyakarta",
         "Mendokumentasikan infrastruktur website LatihID dan menyesuaikan antarmuka website berdasarkan desain UI/UX menggunakan platform Teachable."
       ],
       [
         "Nov 2022 – Sekarang",
         "Pengujian & Implementasi Sistem Enterprise",
-        "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, Jakarta Selatan",
+        "PT Bumi Amartha Teknologi Mandiri, Client: Mandiri Utama Finance, Jakarta Selatan",
         "Pengujian fungsional dan regresi pada implementasi alur sistem enterprise, verifikasi kontrak API menggunakan Postman, audit integritas data melalui PL/SQL dan PostgreSQL, serta dokumentasi hasil uji terstruktur bersama tim engineering dan bisnis sebelum rilis.",
         "now"
       ]
@@ -319,10 +319,10 @@ export const CONTENT_ID: PortfolioContent = {
     "title": "Sedang mencari Senior Quality Assurance Engineer?",
     "lead": "Terbuka untuk peluang Senior QA, jadwal wawancara, maupun diskusi kebutuhan tim QA Anda. Cara tercepat menghubungi saya lewat WhatsApp atau email.",
     "email": "Email Sheilla",
-    "linkedin": "LinkedIn · segera hadir",
-    "meta": "Tangerang Selatan, Indonesia · Terbuka untuk Kerja Remote & Hybrid · CV ATS tersedia bahasa Inggris dan Indonesia"
+    "linkedin": "LinkedIn (segera hadir)",
+    "meta": "Tangerang Selatan, Indonesia, Terbuka untuk Kerja Remote & Hybrid, CV ATS tersedia bahasa Inggris dan Indonesia"
   },
-  "footer": "Sheilla Anjani · Beyond the Test Case — Looking beyond bugs, focusing on better solutions.",
+  "footer": "Sheilla Anjani, Beyond the Test Case — Looking beyond bugs, focusing on better solutions.",
   "waPrefill": "Halo Sheilla, saya menemukan situs personal branding Anda (Beyond the Test Case) dan ingin berdiskusi mengenai peluang kerja QA.",
   "cv": {
     "title": "Pratinjau CV Ramah ATS",

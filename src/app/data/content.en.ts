@@ -37,7 +37,7 @@ export const CONTENT_EN: PortfolioContent = {
     ]
   ],
   "hero": {
-    "status": "Open to Opportunities · Remote-Friendly",
+    "status": "Open to Opportunities, Remote-Friendly",
     "hi": "Hi, I'm",
     "desc": "Senior Quality Assurance safeguarding release reliability across enterprise systems, with 4 years of experience in enterprise system testing, API and database verification, and web development.",
     "ctaCases": "View Case Studies",
@@ -59,7 +59,7 @@ export const CONTENT_EN: PortfolioContent = {
     ],
     [
       "Education",
-      "B.Eng. IT, UGM · GPA 3.57"
+      "B.Eng. IT, UGM, GPA 3.57"
     ],
     [
       "Working style",
@@ -136,7 +136,7 @@ export const CONTENT_EN: PortfolioContent = {
         "cat": "manual",
         "catLabel": "Manual & Functional",
         "title": "Enterprise Financing System Testing & Implementation",
-        "org": "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance",
+        "org": "PT Bumi Amartha Teknologi Mandiri, Client: Mandiri Utama Finance",
         "scope": "Executed functional, regression, and implementation verification across core enterprise business flows to confirm requirement compliance.",
         "impact": "Intercepted edge-case logic and flow discrepancies prior to production rollout, safeguarding release quality for business users.",
         "tools": [
@@ -150,7 +150,7 @@ export const CONTENT_EN: PortfolioContent = {
         "cat": "api",
         "catLabel": "API & Database",
         "title": "API Contract & Database Integrity Verification",
-        "org": "Enterprise System QA · Mandiri Utama Finance",
+        "org": "Enterprise System QA, Mandiri Utama Finance",
         "scope": "Verified API payloads and response statuses using Postman, paired with PL/SQL and PostgreSQL queries to audit stored transaction records.",
         "impact": "Prevented data mismatches between frontend interfaces and backend tables while giving engineers clear reproduction evidence.",
         "tools": [
@@ -164,7 +164,7 @@ export const CONTENT_EN: PortfolioContent = {
         "cat": "web",
         "catLabel": "Web & UI",
         "title": "Learning Portal UI/UX Alignment & Infrastructure Docs",
-        "org": "LatihID · Internship",
+        "org": "LatihID, Internship",
         "scope": "Documented web infrastructure and updated page interfaces on the Teachable platform to match approved UI/UX designs.",
         "impact": "Improved visual consistency for learners and delivered clear technical documentation for ongoing maintenance.",
         "tools": [
@@ -178,7 +178,7 @@ export const CONTENT_EN: PortfolioContent = {
         "cat": "web",
         "catLabel": "Web & UI",
         "title": "RFID Attendance PWA Verification & Rollout",
-        "org": "Duxeos Software House · Internship",
+        "org": "Duxeos Software House, Internship",
         "scope": "Built and verified an RFID-based employee attendance Progressive Web App (PWA) for Semesta Play staff check-ins.",
         "impact": "Improved HRD efficiency in calculating employee attendance and reduced manual reconciliation errors.",
         "tools": [
@@ -230,32 +230,32 @@ export const CONTENT_EN: PortfolioContent = {
       [
         "Aug 2017 – May 2021",
         "Tutor of Mathematics and Science",
-        "Private Tutor · Surakarta",
+        "Private Tutor, Surakarta",
         "Helped elementary, junior high, and high school students understand Mathematics and Science subjects clearly and in a structured way."
       ],
       [
         "2018 – 2022",
         "Bachelor of Information Engineering",
-        "Universitas Gadjah Mada · Yogyakarta",
+        "Universitas Gadjah Mada, Yogyakarta",
         "Assistant Lecturer (Aug 2020 – Jun 2022), orientation mentor (Aug – Oct 2020), and tutor for Physics (2019) and Engineering Mathematics (2020).",
         "GPA 3.57"
       ],
       [
         "Jul – Sep 2020",
         "Internship",
-        "Duxeos Software House · Surakarta",
+        "Duxeos Software House, Surakarta",
         "Created an RFID-based attendance system for Semesta Play employees using a Progressive Web App, improving HRD efficiency in calculating attendance."
       ],
       [
         "19 Jul – 19 Sep 2021",
         "Internship",
-        "LatihID · Yogyakarta",
+        "LatihID, Yogyakarta",
         "Documented the LatihID website infrastructure and changed the website interface based on UI/UX design using the Teachable platform."
       ],
       [
         "Nov 2022 – Present",
         "Enterprise System Testing & Implementation",
-        "PT Bumi Amartha Teknologi Mandiri · Client: Mandiri Utama Finance, South Jakarta",
+        "PT Bumi Amartha Teknologi Mandiri, Client: Mandiri Utama Finance, South Jakarta",
         "Functional and regression testing across enterprise implementation workflows, API contract verification with Postman, transaction integrity audits via PL/SQL and PostgreSQL, and structured test documentation with engineering and business teams before release.",
         "now"
       ]
@@ -319,10 +319,10 @@ export const CONTENT_EN: PortfolioContent = {
     "title": "Looking for a Senior Quality Assurance Engineer?",
     "lead": "Open to Senior QA opportunities, technical interviews, and product quality discussions. The fastest way to reach me is WhatsApp or email.",
     "email": "Email Sheilla",
-    "linkedin": "LinkedIn · coming soon",
-    "meta": "South Tangerang, Indonesia · Open to Remote & Hybrid Roles · CV ATS available in English and Indonesian"
+    "linkedin": "LinkedIn (coming soon)",
+    "meta": "South Tangerang, Indonesia, Open to Remote & Hybrid Roles, CV ATS available in English and Indonesian"
   },
-  "footer": "Sheilla Anjani · Beyond the Test Case — Looking beyond bugs, focusing on better solutions.",
+  "footer": "Sheilla Anjani, Beyond the Test Case — Looking beyond bugs, focusing on better solutions.",
   "waPrefill": "Hi Sheilla, I found your personal branding site (Beyond the Test Case) and would like to discuss a QA opportunity.",
   "cv": {
     "title": "ATS-Friendly CV Preview",
