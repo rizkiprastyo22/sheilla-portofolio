@@ -254,3 +254,23 @@ footer{padding:44px 0 90px;text-align:center;color:var(--muted);font-size:13.5px
   .reveal{opacity:1;transform:none}
   body{background:#fff}
 }
+
+/* Restored public rules accidentally removed during presentation cleanup (prototype verbatim) */
+.loader-bar{width:150px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--plum);font-weight:800;min-height:40px}
+.icon-btn{width:40px;height:40px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;
+  color:var(--purple);text-decoration:none;flex:none}
+.icon-btn:hover{border-color:var(--line2);background:var(--lav)}
+.icon-btn svg{width:18px;height:18px}
+.subnav a{text-decoration:none;color:var(--body);font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;padding:13px 24px;font-weight:800;font-size:15px;
+  text-decoration:none;border:2px solid transparent;min-height:48px;justify-content:center}
+.photo-card{background:linear-gradient(160deg,var(--lav),#fff 70%);border:1.5px solid var(--line);border-radius:28px;
+  padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.photo-card::after{content:"";position:absolute;inset:auto -60px -80px auto;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.22),transparent 68%)}
+.contact-box{margin-top:28px;background:linear-gradient(140deg,var(--plum2),var(--purple) 78%);border-radius:30px;
+  padding:44px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.contact-box::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.20),transparent 68%)}
+.modal-box{background:#fff;border-radius:24px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:28px}
