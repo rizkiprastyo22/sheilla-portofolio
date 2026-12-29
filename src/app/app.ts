@@ -84,7 +84,6 @@ type Lang = 'en' | 'id';
       <div class="who-grid">
         <div class="card">
           <p class="who-main" id="who-main" [innerHTML]="t().who.main"></p>
-          <div class="chip-cloud" id="who-chips">@for (c of t().who.chips; track c) { <span class="tag">{{ c }}</span> }</div>
         </div>
         <div class="values" id="who-values">@for (v of t().who.values; track v[0]) { <div class="value"><h3>{{ v[0] }}</h3><p>{{ v[1] }}</p></div> }</div>
       </div>
@@ -102,7 +101,7 @@ type Lang = 'en' | 'id';
       <h2 class="title">{{ t().cases.title }}</h2>
       <p class="lead">{{ t().cases.lead }}</p>
       <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter case studies">@for (k of filterKeys(); track k) { <button type="button" class="filter-btn" [class.active]="filter()===k" [attr.data-filter]="k" (click)="filter.set(k)">{{ t().cases.filters[k] }}</button> }</div>
-      <div class="case-grid" id="case-grid">@for (p of caseItems(); track p.id) { <article class="card case-card"><span class="case-cat">{{ p.catLabel }}</span><h3>{{ p.title }}</h3><p class="case-org">{{ p.org }}</p><div class="case-toggle" role="group"><button type="button" [class.active]="cardMode(p.id)==='scope'" (click)="setCardMode(p.id,'scope')">{{ t().cases.tabScope }}</button><button type="button" [class.active]="cardMode(p.id)==='impact'" (click)="setCardMode(p.id,'impact')">{{ t().cases.tabImpact }}</button></div><div class="case-body" [class.impact]="cardMode(p.id)==='impact'">{{ cardMode(p.id)==='scope' ? p.scope : p.impact }}</div><div class="tag-row">@for (tool of p.tools.slice(0,3); track tool) { <span class="tag">{{ tool }}</span> }</div></article> }</div>
+      <div class="case-grid" id="case-grid">@for (p of caseItems(); track p.id) { <article class="card case-card"><span class="case-cat">{{ p.catLabel }}</span><h3>{{ p.title }}</h3><p class="case-org">{{ p.org }}</p><div class="case-body"><h4 class="case-label">{{ t().cases.tabScope }}</h4><p>{{ p.scope }}</p></div><div class="case-body impact"><h4 class="case-label">{{ t().cases.tabImpact }}</h4><p>{{ p.impact }}</p></div><div class="tag-row">@for (tool of p.tools.slice(0,3); track tool) { <span class="tag">{{ tool }}</span> }</div></article> }</div>
     </section>
 
     <section class="block reveal" id="expertise">
@@ -193,7 +192,6 @@ export class App {
   readonly loaderDone = signal(false);
   readonly cvOpen = signal(false);
   readonly showTop = signal(false);
-  private readonly cardModes = signal<Record<string, 'scope' | 'impact'>>({});
   readonly t = computed(() => (this.lang() === 'en' ? CONTENT_EN : CONTENT_ID));
   readonly navItems = computed(() => this.t().nav);
   readonly filterKeys = computed(() => Object.keys(this.t().cases.filters));
@@ -214,8 +212,6 @@ export class App {
   }
 
   setLang(lang: Lang): void { this.lang.set(lang); document.documentElement.lang = lang; }
-  cardMode(id: string): 'scope' | 'impact' { return this.cardModes()[id] ?? 'scope'; }
-  setCardMode(id: string, mode: 'scope' | 'impact'): void { this.cardModes.update((m) => ({ ...m, [id]: mode })); }
   openCv(): void { this.cvOpen.set(true); }
   closeCv(): void { this.cvOpen.set(false); }
   onModalClick(e: MouseEvent): void { if (e.target === e.currentTarget) this.closeCv(); }
@@ -230,9 +226,9 @@ export class App {
     lines.push(t.cv.skills.toUpperCase());
     t.skills.groups.forEach((g) => lines.push(g[0] + ': ' + g[1].join(', ')));
     lines.push(''); lines.push(t.cv.experience.toUpperCase());
-    [...t.journey.items.slice(3)].reverse().forEach((j) => { lines.push(j[1] + ' \u2014 ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
+    [...t.journey.items.slice(1)].reverse().forEach((j) => { lines.push(j[1] + ' \u2014 ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
     lines.push(''); lines.push(t.cv.education.toUpperCase());
-    [t.journey.items[2], t.journey.items[0]].forEach((j) => { lines.push(j[1] + (j[4] && j[4] !== 'now' ? ' \u00b7 ' + j[4] : '') + ' \u2014 ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
+    [t.journey.items[0]].forEach((j) => { lines.push(j[1] + (j[4] && j[4] !== 'now' ? ' \u00b7 ' + j[4] : '') + ' \u2014 ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
     return lines;
   }
 

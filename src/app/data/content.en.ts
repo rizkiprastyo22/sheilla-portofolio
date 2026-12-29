@@ -70,14 +70,6 @@ export const CONTENT_EN: PortfolioContent = {
     "kicker": "Who's Me",
     "title": "Quality is a team habit, not a final checkpoint",
     "main": "I'm <strong>Sheilla Anjani</strong>, a Bachelor of Information Engineering from <strong>Universitas Gadjah Mada</strong> with 4 years of Senior QA experience in enterprise system testing, API &amp; database verification, and web development. I'm passionate about Quality Assurance, learning new things, and collaborating effectively in teams, because the best releases happen when quality is discussed early, not inspected at the end.",
-    "chips": [
-      "Enterprise system testing",
-      "API & database verification",
-      "Web development background",
-      "Mentoring & teaching",
-      "Detail-oriented",
-      "Team collaborator"
-    ],
     "values": [
       [
         "Curious first",
@@ -118,7 +110,7 @@ export const CONTENT_EN: PortfolioContent = {
   "cases": {
     "kicker": "Case Studies",
     "title": "Proof, not promises",
-    "lead": "Selected enterprise QA, API validation, and web engineering work. Switch each card between what was tested and the outcome.",
+    "lead": "Selected enterprise QA, API validation, and web engineering work, with what was tested and the outcome on each card.",
     "tabScope": "What Was Tested",
     "tabImpact": "Outcome & Impact",
     "filters": {
@@ -211,26 +203,14 @@ export const CONTENT_EN: PortfolioContent = {
   },
   "journey": {
     "kicker": "Journey",
-    "title": "From science class to enterprise QA",
-    "lead": "Education, teaching, internships, and four years of enterprise system testing, in the order they happened.",
+    "title": "The road into enterprise QA",
+    "lead": "Education, internships, and four years of enterprise system testing, in the order they happened.",
     "items": [
-      [
-        "2013 - 2016",
-        "Science Major",
-        "SMAN 1 Surakarta",
-        "Participated in a Scientific Paper Competition for high school students in Surakarta. The curiosity about how things work started here."
-      ],
-      [
-        "Aug 2017 - May 2021",
-        "Tutor of Mathematics and Science",
-        "Private Tutor, Surakarta",
-        "Helped elementary, junior high, and high school students understand Mathematics and Science subjects clearly and in a structured way."
-      ],
       [
         "2018 - 2022",
         "Bachelor of Information Engineering",
         "Universitas Gadjah Mada, Yogyakarta",
-        "Assistant Lecturer (Aug 2020 - Jun 2022), orientation mentor (Aug - Oct 2020), and tutor for Physics (2019) and Engineering Mathematics (2020).",
+        "Information Engineering studies that led into web development and enterprise system testing.",
         "GPA 3.57"
       ],
       [

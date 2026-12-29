@@ -49,7 +49,7 @@ describe('CSS visual parity coverage', () => {
     for (const selector of [
       '.brand{', '.subnav a{', '.btn{', '.photo-card{', '.photo-ph{',
       '.fact-rows{', '.fact{', '.fact dt{', '.fact dd{', '.hero-contact{',
-      '.filter-btn{', '.filter-btn.active{', '.case-toggle button{',
+      '.filter-btn{', '.filter-btn.active{', '.case-body{', '.case-label{',
       '.tag-row{', '.tag{', '.contact-box{', '.modal-box{',
       '.steps,.skill-grid,.beyond-grid{grid-template-columns:1fr 1fr}',
       '.steps,.skill-grid,.beyond-grid,.case-grid,.exp-grid{grid-template-columns:1fr}',

@@ -70,14 +70,6 @@ export const CONTENT_ID: PortfolioContent = {
     "kicker": "Who's Me",
     "title": "Kualitas adalah kebiasaan tim, bukan pemeriksaan terakhir",
     "main": "Saya <strong>Sheilla Anjani</strong>, lulusan S1 Teknik Informasi <strong>Universitas Gadjah Mada</strong> dengan pengalaman 4 tahun sebagai Senior QA dalam pengujian sistem enterprise, verifikasi API &amp; basis data, serta pengembangan web. Saya antusias di Quality Assurance, terus mempelajari hal baru, dan solid bekerja dalam tim, karena rilis terbaik lahir saat kualitas dibahas sejak awal, bukan diperiksa di akhir.",
-    "chips": [
-      "Pengujian sistem enterprise",
-      "Verifikasi API & basis data",
-      "Latar belakang pengembangan web",
-      "Mentoring & mengajar",
-      "Detail-oriented",
-      "Kolaborator tim"
-    ],
     "values": [
       [
         "Penasaran lebih dulu",
@@ -118,7 +110,7 @@ export const CONTENT_ID: PortfolioContent = {
   "cases": {
     "kicker": "Studi Kasus",
     "title": "Bukti, bukan janji",
-    "lead": "Rangkuman pengalaman pengujian sistem enterprise, validasi API, dan pengembangan web. Geser tiap kartu antara yang diuji dan hasilnya.",
+    "lead": "Rangkuman pengalaman pengujian sistem enterprise, validasi API, dan pengembangan web, lengkap dengan yang diuji dan hasilnya di tiap kartu.",
     "tabScope": "Yang Diuji",
     "tabImpact": "Hasil & Dampak",
     "filters": {
@@ -211,26 +203,14 @@ export const CONTENT_ID: PortfolioContent = {
   },
   "journey": {
     "kicker": "Journey",
-    "title": "Dari kelas IPA sampai QA enterprise",
-    "lead": "Pendidikan, mengajar, magang, dan empat tahun pengujian sistem enterprise, sesuai urutan terjadinya.",
+    "title": "Perjalanan menuju QA enterprise",
+    "lead": "Pendidikan, magang, dan empat tahun pengujian sistem enterprise, sesuai urutan terjadinya.",
     "items": [
-      [
-        "2013 - 2016",
-        "Jurusan IPA",
-        "SMAN 1 Surakarta",
-        "Berpartisipasi dalam Lomba Karya Tulis Ilmiah tingkat SMA di Surakarta. Rasa penasaran tentang cara kerja sesuatu berawal di sini."
-      ],
-      [
-        "Agu 2017 - Mei 2021",
-        "Tutor Matematika & IPA",
-        "Tutor Privat, Surakarta",
-        "Membantu siswa SD, SMP, dan SMA memahami materi Matematika dan IPA secara jelas dan terstruktur."
-      ],
       [
         "2018 - 2022",
         "S1 Teknik Informasi",
         "Universitas Gadjah Mada, Yogyakarta",
-        "Asisten Dosen (Agu 2020 - Jun 2022), mentor orientasi mahasiswa baru (Agu - Okt 2020), serta tutor Fisika (2019) dan Matematika Teknik Elektro (2020).",
+        "Studi Teknik Informasi yang berlanjut ke pengembangan web dan pengujian sistem enterprise.",
         "GPA 3.57"
       ],
       [

@@ -121,8 +121,6 @@ html{scroll-behavior:auto}
 .who-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;margin-top:28px;align-items:stretch}
 .who-main{font-size:18px;line-height:1.75}
 .who-main strong{color:var(--purple-dark)}
-.chip-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.chip-cloud .tag{font-size:13px;padding:8px 14px;background:#fff}
 .values{display:grid;gap:14px}
 .value{background:var(--lav);border:1.5px solid var(--line);border-radius:var(--r);padding:20px 22px}
 .value h3{font-size:17px;margin-bottom:4px}
@@ -144,10 +142,9 @@ html{scroll-behavior:auto}
   letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 12px}
 .case-card h3{font-size:20px}
 .case-org{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:-6px}
-.case-toggle{display:flex;background:var(--lav);border-radius:99px;padding:4px;gap:2px}
-.case-toggle button{flex:1;border:0;background:transparent;border-radius:99px;padding:9px 10px;font-weight:800;font-size:13.5px;color:var(--muted)}
-.case-toggle button.active{background:#fff;color:var(--purple-dark);box-shadow:var(--shadow-sm)}
-.case-body{background:var(--canvas);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px;flex:1}
+.case-body{background:var(--canvas);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px}
+.case-label{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.case-body p{margin:0}
 .case-body.impact{background:var(--mint);border-color:var(--mint-line)}
 .tag-row{display:flex;flex-wrap:wrap;gap:8px}
 /* expertise */
