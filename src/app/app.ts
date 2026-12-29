@@ -3,6 +3,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { CONTENT_EN } from './data/content.en';
 import { CONTENT_ID } from './data/content.id';
 import { WA_NUMBER } from './data/portfolio-content.model';
+import { pickActiveSection } from './scrollspy';
 
 type Lang = 'en' | 'id';
 
@@ -40,7 +41,7 @@ type Lang = 'en' | 'id';
     </div>
   </div>
   <nav class="subnav" aria-label="Navigasi bagian">
-    <div class="subnav-in" id="subnav">@for (n of navItems(); track n[0]) { <a [href]="'#' + n[0]" [class.active]="activeSection()===n[0]" [attr.aria-current]="activeSection()===n[0] ? 'true' : null">{{ n[1] }}</a> }</div>
+    <div class="subnav-in" id="subnav">@for (n of navItems(); track n[0]) { <a [href]="'#' + n[0]" [class.active]="activeSection()===n[0]" [attr.aria-current]="activeSection()===n[0] ? 'true' : null" (click)="onNavClick($event)">{{ n[1] }}</a> }</div>
   </nav>
 </header>
 
@@ -242,15 +243,27 @@ export class App {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
+  // A nav click only scrolls (native anchor). It never sets the active tab:
+  // scroll position is the single source of truth, so a click followed by a
+  // scroll can never leave two tabs looking active. Blur drops the focus
+  // ring that otherwise lingers on the clicked tab.
+  onNavClick(e: MouseEvent): void { (e.currentTarget as HTMLElement).blur(); }
+
   private observeSections(): void {
     const ids = this.navItems().map((n) => n[0]);
     const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
-    if (!('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) this.activeSection.set(entry.target.id); });
-    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
-    els.forEach((el) => io.observe(el));
-    this.destroyRef.onDestroy(() => io.disconnect());
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const probeY = window.innerHeight * 0.35;
+      const positions = els.map((el) => ({ id: el.id, top: el.getBoundingClientRect().top }));
+      this.activeSection.set(pickActiveSection(positions, probeY));
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    this.destroyRef.onDestroy(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); });
+    update();
   }
 
   private observeReveals(reduced: boolean): void {

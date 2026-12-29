@@ -62,8 +62,8 @@ button{font:inherit;cursor:pointer;min-height:40px}
 .subnav{border-top:1px solid var(--line)}
 .subnav-in{max-width:var(--max);margin:0 auto;padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap}
 .subnav a{text-decoration:none;color:var(--body);font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
-.subnav a:hover{background:var(--lav2);color:var(--purple-dark)}
-.subnav a.active{background:var(--lav2);color:var(--purple-dark)}
+@media (hover:hover) and (pointer:fine){.subnav a:hover{background:var(--lav2);color:var(--purple-dark)}}
+.subnav a.active{background:var(--purple);color:#fff}
 /* ---------- generic ---------- */
 section.block{padding:64px 0 8px;scroll-margin-top:130px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
