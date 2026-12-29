@@ -130,7 +130,6 @@ export const CONTENT_EN: PortfolioContent = {
       "api": "API & Database",
       "web": "Web & UI"
     },
-    "note": "Prototype draft: each case study is pending Sheilla's confirmation of scope, role, tools, outcome, company naming, and NDA limits before publication.",
     "items": [
       {
         "id": "muf-qa",
@@ -293,7 +292,6 @@ export const CONTENT_EN: PortfolioContent = {
         ]
       ]
     ],
-    "note": "Prototype draft: every skill will be audited with Sheilla (used at work, used before, learning, or omitted) before publication. Nothing unconfirmed is listed."
   },
   "beyond": {
     "kicker": "Beyond Work",

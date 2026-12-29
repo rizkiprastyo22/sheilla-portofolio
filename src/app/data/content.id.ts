@@ -130,7 +130,6 @@ export const CONTENT_ID: PortfolioContent = {
       "api": "API & Database",
       "web": "Web & UI"
     },
-    "note": "Draft prototipe: setiap studi kasus menunggu konfirmasi Sheilla soal ruang lingkup, peran, tools, hasil, nama perusahaan, dan batas NDA sebelum diterbitkan.",
     "items": [
       {
         "id": "muf-qa",
@@ -293,7 +292,6 @@ export const CONTENT_ID: PortfolioContent = {
         ]
       ]
     ],
-    "note": "Draft prototipe: setiap skill akan diaudit bersama Sheilla (dipakai di pekerjaan, pernah dipakai, sedang dipelajari, atau tidak dicantumkan) sebelum diterbitkan. Tidak ada yang belum terkonfirmasi yang dicantumkan."
   },
   "beyond": {
     "kicker": "Beyond Work",
