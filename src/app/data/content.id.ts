@@ -101,20 +101,17 @@ export const CONTENT_ID: PortfolioContent = {
       [
         "01",
         "Jelas & Bebas Ambiguitas",
-        "Menyusun langkah uji dan laporan defek yang langsung dapat ditindaklanjuti oleh developer maupun tim non-teknis.",
-        "Siapa pun yang membaca laporan saya tahu apa yang terjadi, di mana, dan apa yang harus diperbaiki."
+        "Menyusun langkah uji dan laporan defek yang langsung dapat ditindaklanjuti oleh developer maupun tim non-teknis, sehingga siapa pun yang membacanya tahu apa yang terjadi, di mana, dan apa yang harus diperbaiki."
       ],
       [
         "02",
         "Verifikasi Menyeluruh",
-        "Memastikan ketepatan mulai dari tampilan antarmuka, kontrak API, hingga kondisi data di database.",
-        "Yang terlihat di layar harus sama dengan yang benar-benar tersimpan di sistem."
+        "Memastikan ketepatan mulai dari tampilan antarmuka, kontrak API, hingga kondisi data di database."
       ],
       [
         "03",
         "Adaptif & Kolaboratif",
-        "Proaktif menggali kebutuhan sejak awal, terus mempelajari hal baru, dan solid bekerja sama dalam tim.",
-        "Kualitas naik paling cepat saat QA, developer, product, dan bisnis bicara sejak awal."
+        "Proaktif menggali kebutuhan sejak awal, terus mempelajari hal baru, dan solid bekerja sama dalam tim, karena kualitas naik paling cepat saat QA, developer, product, dan bisnis bicara sejak awal."
       ]
     ]
   },
@@ -196,23 +193,19 @@ export const CONTENT_ID: PortfolioContent = {
     "items": [
       [
         "Manual & Functional Testing",
-        "Memvalidasi alur bisnis web dan sistem enterprise secara menyeluruh sebelum rilis.",
-        "Saya menyusuri alur seperti pengguna asli dan memastikan tiap langkah berperilaku sesuai janji."
+        "Memvalidasi alur bisnis web dan sistem enterprise secara menyeluruh sebelum rilis, menyusuri tiap alur seperti pengguna asli untuk memastikan setiap langkah berperilaku sesuai janji."
       ],
       [
         "Verifikasi API & Basis Data",
-        "Menguji kontrak request dan response dengan Postman serta mengaudit data di PL/SQL dan PostgreSQL.",
-        "Saya memastikan layar, sistem di belakangnya, dan data tersimpan bercerita hal yang sama."
+        "Menguji kontrak request dan response dengan Postman serta mengaudit data di PL/SQL dan PostgreSQL."
       ],
       [
         "Dokumentasi & Alur Uji",
-        "Memetakan alur lewat flowchart dan menyusun laporan hasil uji yang terstruktur dan mudah direproduksi.",
-        "Tiap temuan ditulis agar developer bisa mereproduksi dan memperbaikinya tanpa menebak."
+        "Memetakan alur lewat flowchart dan menyusun laporan hasil uji yang terstruktur dan mudah direproduksi."
       ],
       [
         "Kolaborasi Lintas Tim",
-        "Berkolaborasi aktif dengan developer, product, dan bisnis untuk menuntaskan temuan defek secara akurat.",
-        "Defek selesai lebih cepat saat semua pihak berbagi bukti yang sama dan jelas."
+        "Berkolaborasi aktif dengan developer, product, dan bisnis untuk menuntaskan temuan defek secara akurat, dengan bukti yang sama dan jelas agar perbaikan bergerak lebih cepat."
       ]
     ]
   },

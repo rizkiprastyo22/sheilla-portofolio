@@ -94,7 +94,7 @@ type Lang = 'en' | 'id';
       <span class="kicker">{{ t().how.kicker }}</span>
       <h2 class="title">{{ t().how.title }}</h2>
       <p class="lead">{{ t().how.lead }}</p>
-      <div class="steps" id="how-steps" style="margin-top:44px">@for (s of t().how.steps; track s[0]) { <article class="card step"><span class="num">{{ s[0] }}</span><h3>{{ s[1] }}</h3><p>{{ s[2] }}</p><p class="plain">{{ s[3] }}</p></article> }</div>
+      <div class="steps" id="how-steps" style="margin-top:44px">@for (s of t().how.steps; track s[0]) { <article class="card step"><span class="num">{{ s[0] }}</span><h3>{{ s[1] }}</h3><p>{{ s[2] }}</p></article> }</div>
     </section>
 
     <section class="block reveal" id="cases">
@@ -109,7 +109,7 @@ type Lang = 'en' | 'id';
       <span class="kicker">{{ t().exp.kicker }}</span>
       <h2 class="title">{{ t().exp.title }}</h2>
       <p class="lead">{{ t().exp.lead }}</p>
-      <div class="exp-grid" id="exp-grid">@for (e of t().exp.items; track e[0]; let i = $index) { <article class="card exp-card"><div class="exp-head"><span class="exp-ico" [innerHTML]="expIcons[i]"></span><h3>{{ e[0] }}</h3></div><p>{{ e[1] }}</p><p class="plain">{{ e[2] }}</p></article> }</div>
+      <div class="exp-grid" id="exp-grid">@for (e of t().exp.items; track e[0]; let i = $index) { <article class="card exp-card"><div class="exp-head"><span class="exp-ico" [innerHTML]="expIcons[i]"></span><h3>{{ e[0] }}</h3></div><p>{{ e[1] }}</p></article> }</div>
     </section>
 
     <section class="block reveal" id="journey">

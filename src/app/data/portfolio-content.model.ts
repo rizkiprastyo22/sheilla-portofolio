@@ -6,9 +6,9 @@ export interface PortfolioContent {
   hero: { status: string; hi: string; desc: string; ctaCases: string; ctaCv: string; location: string };
   photo: { title: string; sub: string }; facts: Pair[];
   who: { kicker: string; title: string; main: string; chips: string[]; values: Pair[] };
-  how: { kicker: string; title: string; lead: string; steps: readonly (readonly [string,string,string,string])[] };
+  how: { kicker: string; title: string; lead: string; steps: readonly (readonly [string,string,string])[] };
   cases: { kicker: string; title: string; lead: string; tabScope: string; tabImpact: string; filters: Record<string,string>; items: CaseItem[] };
-  exp: { kicker: string; title: string; lead: string; items: readonly (readonly [string,string,string])[] };
+  exp: { kicker: string; title: string; lead: string; items: Pair[] };
   journey: { kicker: string; title: string; lead: string; items: readonly (readonly string[])[] };
   skills: { kicker: string; title: string; lead: string; groups: readonly (readonly [string, string[]])[] };
   beyond: { kicker: string; title: string; lead: string; items: readonly (readonly [string,string,string])[] };

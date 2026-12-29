@@ -101,20 +101,17 @@ export const CONTENT_EN: PortfolioContent = {
       [
         "01",
         "Clarity Over Jargon",
-        "Write test steps and defect reports that both engineers and non-technical stakeholders can act on immediately.",
-        "Anyone reading my report knows what happened, where, and what to fix."
+        "Write test steps and defect reports that both engineers and non-technical stakeholders can act on immediately, so anyone reading them knows what happened, where, and what to fix."
       ],
       [
         "02",
         "Verify the Full Path",
-        "Validate not only the UI screen, but also the API contract and underlying database state.",
-        "What you see on screen must match what the system actually stored."
+        "Validate not only the UI screen, but also the API contract and underlying database state."
       ],
       [
         "03",
         "Curious & Collaborative",
-        "Ask sharp questions early, learn new tools continuously, and partner smoothly across teams.",
-        "Quality improves fastest when QA, developers, product, and business talk early."
+        "Ask sharp questions early, learn new tools continuously, and partner smoothly across teams, because quality improves fastest when QA, developers, product, and business talk early."
       ]
     ]
   },
@@ -196,23 +193,19 @@ export const CONTENT_EN: PortfolioContent = {
     "items": [
       [
         "Manual & Functional Testing",
-        "Validating business requirements end-to-end across web and enterprise flows before release.",
-        "I walk the flow like a real user and check every step behaves as promised."
+        "Validating business requirements end-to-end across web and enterprise flows before release, walking each flow like a real user to check every step behaves as promised."
       ],
       [
         "API & Database Verification",
-        "Checking request and response contracts with Postman and auditing data integrity in PL/SQL and PostgreSQL.",
-        "I confirm the screen, the system behind it, and the stored data all tell the same story."
+        "Checking request and response contracts with Postman and auditing data integrity in PL/SQL and PostgreSQL."
       ],
       [
         "Test Flow & Documentation",
-        "Mapping user flows with flowcharts and writing structured, reproducible test results.",
-        "every finding is written so a developer can reproduce and fix it without guessing."
+        "Mapping user flows with flowcharts and writing structured, reproducible test results."
       ],
       [
         "Cross-Team Collaboration",
-        "Partnering with developers, product, and business teams to resolve defects thoroughly.",
-        "defects get resolved faster when everyone shares the same clear evidence."
+        "Partnering with developers, product, and business teams to resolve defects thoroughly, with shared clear evidence so fixes move faster."
       ]
     ]
   },
