@@ -55,7 +55,7 @@ export const CONTENT_EN: PortfolioContent = {
     ],
     [
       "Experience",
-      "4 Years (Nov 2022 – Present)"
+      "4 Years (Nov 2022 - Present)"
     ],
     [
       "Education",
@@ -69,7 +69,7 @@ export const CONTENT_EN: PortfolioContent = {
   "who": {
     "kicker": "Who's Me",
     "title": "Quality is a team habit, not a final checkpoint",
-    "main": "I'm <strong>Sheilla Anjani</strong>, a Bachelor of Information Engineering from <strong>Universitas Gadjah Mada</strong> with 4 years of Senior QA experience in enterprise system testing, API &amp; database verification, and web development. I'm passionate about Quality Assurance, learning new things, and collaborating effectively in teams — because the best releases happen when quality is discussed early, not inspected at the end.",
+    "main": "I'm <strong>Sheilla Anjani</strong>, a Bachelor of Information Engineering from <strong>Universitas Gadjah Mada</strong> with 4 years of Senior QA experience in enterprise system testing, API &amp; database verification, and web development. I'm passionate about Quality Assurance, learning new things, and collaborating effectively in teams, because the best releases happen when quality is discussed early, not inspected at the end.",
     "chips": [
       "Enterprise system testing",
       "API & database verification",
@@ -102,19 +102,19 @@ export const CONTENT_EN: PortfolioContent = {
         "01",
         "Clarity Over Jargon",
         "Write test steps and defect reports that both engineers and non-technical stakeholders can act on immediately.",
-        "In plain words: anyone reading my report knows what happened, where, and what to fix."
+        "Anyone reading my report knows what happened, where, and what to fix."
       ],
       [
         "02",
         "Verify the Full Path",
         "Validate not only the UI screen, but also the API contract and underlying database state.",
-        "In plain words: what you see on screen must match what the system actually stored."
+        "What you see on screen must match what the system actually stored."
       ],
       [
         "03",
         "Curious & Collaborative",
         "Ask sharp questions early, learn new tools continuously, and partner smoothly across teams.",
-        "In plain words: quality improves fastest when QA, developers, product, and business talk early."
+        "Quality improves fastest when QA, developers, product, and business talk early."
       ]
     ]
   },
@@ -197,22 +197,22 @@ export const CONTENT_EN: PortfolioContent = {
       [
         "Manual & Functional Testing",
         "Validating business requirements end-to-end across web and enterprise flows before release.",
-        "Plainly: I walk the flow like a real user and check every step behaves as promised."
+        "I walk the flow like a real user and check every step behaves as promised."
       ],
       [
         "API & Database Verification",
         "Checking request and response contracts with Postman and auditing data integrity in PL/SQL and PostgreSQL.",
-        "Plainly: I confirm the screen, the system behind it, and the stored data all tell the same story."
+        "I confirm the screen, the system behind it, and the stored data all tell the same story."
       ],
       [
         "Test Flow & Documentation",
         "Mapping user flows with flowcharts and writing structured, reproducible test results.",
-        "Plainly: every finding is written so a developer can reproduce and fix it without guessing."
+        "every finding is written so a developer can reproduce and fix it without guessing."
       ],
       [
         "Cross-Team Collaboration",
         "Partnering with developers, product, and business teams to resolve defects thoroughly.",
-        "Plainly: defects get resolved faster when everyone shares the same clear evidence."
+        "defects get resolved faster when everyone shares the same clear evidence."
       ]
     ]
   },
@@ -222,38 +222,38 @@ export const CONTENT_EN: PortfolioContent = {
     "lead": "Education, teaching, internships, and four years of enterprise system testing, in the order they happened.",
     "items": [
       [
-        "2013 – 2016",
+        "2013 - 2016",
         "Science Major",
         "SMAN 1 Surakarta",
         "Participated in a Scientific Paper Competition for high school students in Surakarta. The curiosity about how things work started here."
       ],
       [
-        "Aug 2017 – May 2021",
+        "Aug 2017 - May 2021",
         "Tutor of Mathematics and Science",
         "Private Tutor, Surakarta",
         "Helped elementary, junior high, and high school students understand Mathematics and Science subjects clearly and in a structured way."
       ],
       [
-        "2018 – 2022",
+        "2018 - 2022",
         "Bachelor of Information Engineering",
         "Universitas Gadjah Mada, Yogyakarta",
-        "Assistant Lecturer (Aug 2020 – Jun 2022), orientation mentor (Aug – Oct 2020), and tutor for Physics (2019) and Engineering Mathematics (2020).",
+        "Assistant Lecturer (Aug 2020 - Jun 2022), orientation mentor (Aug - Oct 2020), and tutor for Physics (2019) and Engineering Mathematics (2020).",
         "GPA 3.57"
       ],
       [
-        "Jul – Sep 2020",
+        "Jul - Sep 2020",
         "Internship",
         "Duxeos Software House, Surakarta",
         "Created an RFID-based attendance system for Semesta Play employees using a Progressive Web App, improving HRD efficiency in calculating attendance."
       ],
       [
-        "19 Jul – 19 Sep 2021",
+        "19 Jul - 19 Sep 2021",
         "Internship",
         "LatihID, Yogyakarta",
         "Documented the LatihID website infrastructure and changed the website interface based on UI/UX design using the Teachable platform."
       ],
       [
-        "Nov 2022 – Present",
+        "Nov 2022 - Present",
         "Enterprise System Testing & Implementation",
         "PT Bumi Amartha Teknologi Mandiri, Client: Mandiri Utama Finance, South Jakarta",
         "Functional and regression testing across enterprise implementation workflows, API contract verification with Postman, transaction integrity audits via PL/SQL and PostgreSQL, and structured test documentation with engineering and business teams before release.",
@@ -299,17 +299,17 @@ export const CONTENT_EN: PortfolioContent = {
     "lead": "Mentoring and tutoring shaped the way I explain defects, document findings, and help teams understand quality.",
     "items": [
       [
-        "2020 – 2022",
+        "2020 - 2022",
         "Assistant Lecturer",
         "Coordinating students, proofreading assignments, and inputting grades at Universitas Gadjah Mada."
       ],
       [
-        "2017 – 2021",
+        "2017 - 2021",
         "Private Tutor",
         "Mathematics and Science tutoring for elementary to high school students in Surakarta."
       ],
       [
-        "2019 – 2020",
+        "2019 - 2020",
         "Academic Tutor & Mentor",
         "Physics and Engineering Mathematics tutoring, plus mentoring a group of new students during orientation."
       ]
@@ -322,7 +322,7 @@ export const CONTENT_EN: PortfolioContent = {
     "linkedin": "LinkedIn (coming soon)",
     "meta": "South Tangerang, Indonesia, Open to Remote & Hybrid Roles, CV ATS available in English and Indonesian"
   },
-  "footer": "Sheilla Anjani, Beyond the Test Case — Looking beyond bugs, focusing on better solutions.",
+  "footer": "Sheilla Anjani, Beyond the Test Case, looking beyond bugs, focusing on better solutions.",
   "waPrefill": "Hi Sheilla, I found your personal branding site (Beyond the Test Case) and would like to discuss a QA opportunity.",
   "cv": {
     "title": "ATS-Friendly CV Preview",
