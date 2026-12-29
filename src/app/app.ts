@@ -40,7 +40,7 @@ type Lang = 'en' | 'id';
     </div>
   </div>
   <nav class="subnav" aria-label="Navigasi bagian">
-    <div class="subnav-in" id="subnav">@for (n of navItems(); track n[0]) { <a [href]="'#' + n[0]">{{ n[1] }}</a> }</div>
+    <div class="subnav-in" id="subnav">@for (n of navItems(); track n[0]) { <a [href]="'#' + n[0]" [class.active]="activeSection()===n[0]" [attr.aria-current]="activeSection()===n[0] ? 'true' : null">{{ n[1] }}</a> }</div>
   </nav>
 </header>
 
@@ -192,6 +192,7 @@ export class App {
   readonly loaderDone = signal(false);
   readonly cvOpen = signal(false);
   readonly showTop = signal(false);
+  readonly activeSection = signal('');
   readonly t = computed(() => (this.lang() === 'en' ? CONTENT_EN : CONTENT_ID));
   readonly navItems = computed(() => this.t().nav);
   readonly filterKeys = computed(() => Object.keys(this.t().cases.filters));
@@ -208,7 +209,7 @@ export class App {
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('keydown', onKey);
     this.destroyRef.onDestroy(() => { clearTimeout(timer); window.removeEventListener('scroll', onScroll); document.removeEventListener('keydown', onKey); });
-    requestAnimationFrame(() => this.observeReveals(reduced));
+    requestAnimationFrame(() => { this.observeReveals(reduced); this.observeSections(); });
   }
 
   setLang(lang: Lang): void { this.lang.set(lang); document.documentElement.lang = lang; }
@@ -239,6 +240,17 @@ export class App {
     a.download = 'CV-ATS-Sheilla-Anjani-' + this.lang().toUpperCase() + '.txt';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  private observeSections(): void {
+    const ids = this.navItems().map((n) => n[0]);
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) this.activeSection.set(entry.target.id); });
+    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+    els.forEach((el) => io.observe(el));
+    this.destroyRef.onDestroy(() => io.disconnect());
   }
 
   private observeReveals(reduced: boolean): void {

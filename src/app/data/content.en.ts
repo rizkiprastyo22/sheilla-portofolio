@@ -69,7 +69,7 @@ export const CONTENT_EN: PortfolioContent = {
   "who": {
     "kicker": "Who's Me",
     "title": "Quality is a team habit, not a final checkpoint",
-    "main": "I'm <strong>Sheilla Anjani</strong>, a Bachelor of Information Engineering from <strong>Universitas Gadjah Mada</strong> with 4 years of Senior QA experience in enterprise system testing, API &amp; database verification, and web development. I'm passionate about Quality Assurance, learning new things, and collaborating effectively in teams, because the best releases happen when quality is discussed early, not inspected at the end.",
+    "main": "Four years as a <strong>Senior QA</strong> safeguarding enterprise releases, across system testing, API &amp; database verification, and web development. I care about quality discussed early, not inspected at the end, and about learning fast and collaborating closely so the whole team ships with confidence.",
     "values": [
       [
         "Curious first",

@@ -63,6 +63,7 @@ button{font:inherit;cursor:pointer;min-height:40px}
 .subnav-in{max-width:var(--max);margin:0 auto;padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap}
 .subnav a{text-decoration:none;color:var(--body);font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
 .subnav a:hover{background:var(--lav2);color:var(--purple-dark)}
+.subnav a.active{background:var(--lav2);color:var(--purple-dark)}
 /* ---------- generic ---------- */
 section.block{padding:64px 0 8px;scroll-margin-top:130px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
@@ -114,9 +115,9 @@ html{scroll-behavior:auto}
 .photo-ph b{color:var(--plum);font-size:15px}
 .photo-ph span{font-size:12.5px;color:var(--muted);max-width:250px}
 .fact-rows{margin-top:18px;display:grid;gap:0;position:relative;z-index:1}
-.fact{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-top:1px solid var(--line);font-size:14px}
+.fact{display:flex;flex-direction:column;gap:2px;padding:11px 2px;border-top:1px solid var(--line);font-size:14px;text-align:left}
 .fact dt{color:var(--muted);font-weight:600;flex:none}
-.fact dd{margin:0;font-weight:800;color:var(--plum);text-align:right}
+.fact dd{margin:0;font-weight:800;color:var(--plum);text-align:left}
 /* who's me */
 .who-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;margin-top:28px;align-items:stretch}
 .who-main{font-size:18px;line-height:1.75}

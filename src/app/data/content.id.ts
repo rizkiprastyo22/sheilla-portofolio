@@ -69,7 +69,7 @@ export const CONTENT_ID: PortfolioContent = {
   "who": {
     "kicker": "Who's Me",
     "title": "Kualitas adalah kebiasaan tim, bukan pemeriksaan terakhir",
-    "main": "Saya <strong>Sheilla Anjani</strong>, lulusan S1 Teknik Informasi <strong>Universitas Gadjah Mada</strong> dengan pengalaman 4 tahun sebagai Senior QA dalam pengujian sistem enterprise, verifikasi API &amp; basis data, serta pengembangan web. Saya antusias di Quality Assurance, terus mempelajari hal baru, dan solid bekerja dalam tim, karena rilis terbaik lahir saat kualitas dibahas sejak awal, bukan diperiksa di akhir.",
+    "main": "Empat tahun sebagai <strong>Senior QA</strong> menjaga rilis sistem enterprise, lewat pengujian sistem, verifikasi API &amp; basis data, serta pengembangan web. Saya peduli kualitas dibahas sejak awal, bukan diperiksa di akhir, dan terus belajar serta solid bekerja dalam tim agar semua pihak merilis dengan percaya diri.",
     "values": [
       [
         "Penasaran lebih dulu",
