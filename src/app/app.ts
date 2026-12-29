@@ -49,7 +49,7 @@ type Lang = 'en' | 'id';
     <section class="hero reveal visible" id="hero">
       <div class="hero-grid">
         <div>
-          <span class="status-pill"><i></i><span>{{ t().hero.status }}</span></span>
+          <span class="status-pill"><span>{{ t().hero.status }}</span></span>
           <h1><span>{{ t().hero.hi }}</span><br><span class="hl">Sheilla Anjani<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c60-6 180-7 294-3" stroke="#c4b5fd" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
           <p class="theme-line">Beyond the Test Case</p>
           <p class="theme-sub">Looking beyond bugs, focusing on better solutions.</p>
@@ -62,8 +62,8 @@ type Lang = 'en' | 'id';
               <span>{{ t().hero.ctaCv }}</span></button>
           </div>
           <div class="hero-contact">
-            <span>{{ t().hero.location }}</span><span class="sep"></span>
-            <a href="mailto:sheilla.anjani@gmail.com" style="font-weight:800">sheilla.anjani@gmail.com</a><span class="sep"></span>
+            <span>{{ t().hero.location }}</span>
+            <a href="mailto:sheilla.anjani@gmail.com" style="font-weight:800">sheilla.anjani@gmail.com</a>
             <a [href]="waLink()" id="wa-hero" target="_blank" rel="noopener" style="font-weight:800">WhatsApp</a>
           </div>
         </div>
@@ -109,7 +109,7 @@ type Lang = 'en' | 'id';
       <span class="kicker">{{ t().exp.kicker }}</span>
       <h2 class="title">{{ t().exp.title }}</h2>
       <p class="lead">{{ t().exp.lead }}</p>
-      <div class="exp-grid" id="exp-grid">@for (e of t().exp.items; track e[0]; let i = $index) { <article class="card exp-card"><span class="exp-ico" [innerHTML]="expIcons[i]"></span><div><h3>{{ e[0] }}</h3><p>{{ e[1] }}</p><p class="plain">{{ e[2] }}</p></div></article> }</div>
+      <div class="exp-grid" id="exp-grid">@for (e of t().exp.items; track e[0]; let i = $index) { <article class="card exp-card"><div class="exp-head"><span class="exp-ico" [innerHTML]="expIcons[i]"></span><h3>{{ e[0] }}</h3></div><p>{{ e[1] }}</p><p class="plain">{{ e[2] }}</p></article> }</div>
     </section>
 
     <section class="block reveal" id="journey">
