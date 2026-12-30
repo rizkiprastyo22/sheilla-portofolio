@@ -81,12 +81,12 @@ h2.title{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin:10px 0 10px;let
 .btn-ghost:hover{background:var(--lav)}
 .btn-soft{background:var(--lav2);color:var(--purple-dark)}
 .note{font-size:13px;color:var(--muted)}
-/* reveal */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
-.reveal.visible{opacity:1;transform:none}
+/* reveal: visible by default, JS arms the hidden start state only when it can reveal it */
+.reveal.reveal-armed{opacity:0;transform:translateY(22px);transition:none}
+.reveal.reveal-armed.visible{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.reveal{opacity:1;transform:none;transition:none}
+.reveal,.reveal.reveal-armed,.reveal.reveal-armed.visible{opacity:1;transform:none;transition:none}
 .loader-badge,.loader-bar span{animation:none}
 #loader{transition:none}
 }
@@ -229,6 +229,6 @@ section.block{padding:48px 0 4px;scroll-margin-top:205px}
 }
 @media print{
 .topbar,#to-top,#loader,.modal{display:none!important}
-.reveal{opacity:1;transform:none}
+.reveal,.reveal.reveal-armed{opacity:1;transform:none}
 body{background:#fff}
 }

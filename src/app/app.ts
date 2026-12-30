@@ -4,6 +4,7 @@ import { CONTENT_EN } from './data/content.en';
 import { CONTENT_ID } from './data/content.id';
 import { WA_NUMBER } from './data/portfolio-content.model';
 import { pickActiveSection } from './scrollspy';
+import { setupReveals, RevealController } from './reveal';
 
 type Lang = 'en' | 'id';
 
@@ -47,7 +48,7 @@ type Lang = 'en' | 'id';
 
 <main id="top">
   <div class="wrap">
-    <section class="hero reveal visible" id="hero">
+    <section class="hero reveal" id="hero">
       <div class="hero-grid">
         <div>
           <span class="status-pill"><span>{{ t().hero.status }}</span></span>
@@ -194,6 +195,7 @@ export class App {
   readonly cvOpen = signal(false);
   readonly showTop = signal(false);
   readonly activeSection = signal('');
+  private reveals: RevealController | null = null;
   readonly t = computed(() => (this.lang() === 'en' ? CONTENT_EN : CONTENT_ID));
   readonly navItems = computed(() => this.t().nav);
   readonly filterKeys = computed(() => Object.keys(this.t().cases.filters));
@@ -209,28 +211,32 @@ export class App {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') this.closeCv(); };
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('keydown', onKey);
-    this.destroyRef.onDestroy(() => { clearTimeout(timer); window.removeEventListener('scroll', onScroll); document.removeEventListener('keydown', onKey); });
-    requestAnimationFrame(() => { this.observeReveals(reduced); this.observeSections(); });
+    this.destroyRef.onDestroy(() => { this.reveals?.disconnect(); clearTimeout(timer); window.removeEventListener('scroll', onScroll); document.removeEventListener('keydown', onKey); });
+    requestAnimationFrame(() => {
+      this.reveals = setupReveals(document, { reducedMotion: reduced });
+      if (this.loaderDone()) this.reveals.revealHero();
+      this.observeSections();
+    });
   }
 
   setLang(lang: Lang): void { this.lang.set(lang); document.documentElement.lang = lang; }
   openCv(): void { this.cvOpen.set(true); }
   closeCv(): void { this.cvOpen.set(false); }
   onModalClick(e: MouseEvent): void { if (e.target === e.currentTarget) this.closeCv(); }
-  hideLoader(): void { this.loaderDone.set(true); }
+  hideLoader(): void { this.loaderDone.set(true); this.reveals?.revealHero(); }
   toTop(): void { const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); }
 
   cvLines(): string[] {
     const t = this.t(); const lines: string[] = [];
     lines.push('SHEILLA ANJANI');
-    lines.push('Senior Quality Assurance \u00b7 ' + t.hero.location + ' \u00b7 sheilla.anjani@gmail.com');
+    lines.push('Senior Quality Assurance, ' + t.hero.location + ', sheilla.anjani@gmail.com');
     lines.push(''); lines.push(t.cv.summary.toUpperCase()); lines.push(t.hero.desc); lines.push('');
     lines.push(t.cv.skills.toUpperCase());
     t.skills.groups.forEach((g) => lines.push(g[0] + ': ' + g[1].join(', ')));
     lines.push(''); lines.push(t.cv.experience.toUpperCase());
-    [...t.journey.items.slice(1)].reverse().forEach((j) => { lines.push(j[1] + ' \u2014 ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
+    [...t.journey.items.slice(1)].reverse().forEach((j) => { lines.push(j[1] + ', ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
     lines.push(''); lines.push(t.cv.education.toUpperCase());
-    [t.journey.items[0]].forEach((j) => { lines.push(j[1] + (j[4] && j[4] !== 'now' ? ' \u00b7 ' + j[4] : '') + ' \u2014 ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
+    [t.journey.items[0]].forEach((j) => { lines.push(j[1] + (j[4] && j[4] !== 'now' ? ', ' + j[4] : '') + ', ' + j[2] + ' (' + j[0] + ')'); lines.push('  ' + j[3]); });
     return lines;
   }
 
@@ -266,13 +272,4 @@ export class App {
     update();
   }
 
-  private observeReveals(reduced: boolean): void {
-    const els = document.querySelectorAll('.reveal:not(.visible)');
-    if (reduced || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('visible')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
-    }, { rootMargin: '0px 0px -45% 0px', threshold: 0 });
-    els.forEach((el) => io.observe(el));
-    setTimeout(() => document.querySelectorAll('.reveal:not(.visible)').forEach((el) => { if (el.getBoundingClientRect().height > 0) el.classList.add('visible'); }), 4500);
-  }
 }
